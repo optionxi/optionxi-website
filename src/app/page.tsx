@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import OptionXiLanding from './components/optionxi-landing-page';
+import OptionXiLanding from '../components/others/optionxi-landing-page';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },

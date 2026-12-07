@@ -3,7 +3,7 @@ import imageUrlBuilder from "@sanity/image-url";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 import Link from "next/link";
 import { ArrowLeft, Calendar, Clock, ChevronRight, Share2, Tag } from "lucide-react";
-import { client } from "@/app/sanity/client";
+import { client } from "@/components/sanity/client";
 import { PortableTextBlock } from "@portabletext/types";
 import { PortableTextComponents } from "@portabletext/react";
 

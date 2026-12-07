@@ -2,8 +2,8 @@ import Link from "next/link";
 import { type SanityDocument } from "next-sanity";
 import { Newsreader, Public_Sans } from "next/font/google";
 import { Clock } from "lucide-react";
-import { client } from "../sanity/client";
-import { urlForImage } from "../sanity/image";
+import { client } from "../../components/sanity/client";
+import { urlForImage } from "../../components/sanity/image";
 
 /* ---------------------------------------------------------------------------
    Typography

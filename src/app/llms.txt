@@ -1,0 +1,27 @@
+# OptionXi
+
+> OptionXi is India's open-source virtual (paper) trading platform for learning the stock market. It offers NSE stock and options screeners, price and breakout alerts, heatmaps, AI-picked stocks, backtesting and a strategy/algo builder. All trading is virtual and no real money is placed. Educational content only, not investment advice. Not affiliated with NSE or BSE.
+
+- Audience: learners and retail traders in India
+- Plans: Free (₹0), Pro (₹800/month), Algo (₹1500/month) [confirm]
+- WhatsApp breakout alerts: 7-day free trial [confirm they are live]
+- Apps: Android on Google Play; web terminal at app.optionxi.com
+
+## Product
+- [Web terminal](https://app.optionxi.com): Main web app (Google sign-in)
+- [Screeners](https://app.optionxi.com/screeners): Filter NSE stocks by technical conditions
+- [Scanners](https://app.optionxi.com/scanners): Live market scanners
+- [Breakouts](https://app.optionxi.com/bollinger-breakouts): Breakout setups
+- [Heatmap](https://app.optionxi.com/heatmap): Market heatmap
+- [Top gainers](https://app.optionxi.com/top-gainers): Daily top gainers, also top-losers and top-volume
+- [Alerts](https://app.optionxi.com/alerts): Price and breakout alerts
+
+## Company
+- [Blog](https://optionxi.com/blogs): Articles and guides
+- [Tech stack](https://optionxi.com/tech-stack): How OptionXi is built
+- [GitHub](https://github.com/optionxi): Open-source Flutter app (MIT)
+- [Privacy Policy](https://optionxi.com/privacy-policy)
+- [Terms of Use](https://optionxi.com/terms-of-use)
+
+## Optional
+- [Google Play](https://play.google.com/store/apps/details?id=com.optionxi.app)

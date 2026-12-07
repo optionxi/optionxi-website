@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from '@/components/navbar/navbar';
 import Footer from '@/components/footer/footer';
-import ChatwootWidget from './components/chatwoot-chat';
+import ChatwootWidget from '../components/others/chatwoot-chat';
 import { ThemeProvider } from '@/components/theme-provider';
 import DownloadAppFab from '@/components/download_app_fav';
 

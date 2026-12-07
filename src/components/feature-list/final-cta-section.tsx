@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { ChevronRight, Shield, GraduationCap, Lock, MessageCircle, CheckCircle2 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { Turnstile } from "@marsidev/react-turnstile";
-import XiFoxMascot from "@/app/components/optionxi-mascot";
+import XiFoxMascot from "@/components/others/optionxi-mascot";
 import { useWhatsAppSignup, WhatsAppButton, WhatsAppStatus } from "../hero-section/whatsapp-signup";
 
 type Theme = { sub: string; border: string; text: string };

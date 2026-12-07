@@ -1,7 +1,7 @@
 // app/sitemap.ts
 import { MetadataRoute } from 'next'
 import { SanityDocument } from '@sanity/client'
-import { client } from './sanity/client'
+import { client } from '../components/sanity/client'
 
 const POSTS_QUERY = `*[
   _type == "post"

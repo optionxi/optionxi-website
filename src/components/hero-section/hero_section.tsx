@@ -8,7 +8,7 @@ import {
   TrendingUp, BrainCircuit, Newspaper, Check, Eye, GraduationCap, Trophy,
   ChevronLeft, Minus, Plus,
 } from "lucide-react";
-import XiFoxMascot from "@/app/components/optionxi-mascot";
+import XiFoxMascot from "@/components/others/optionxi-mascot";
 import { useWhatsAppSignup, WhatsAppButton, WhatsAppStatus } from "./whatsapp-signup";
 
 const JOIN_URL = "https://app.optionxi.com/login"; // point this at your Google sign-in route

@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { client } from "@/app/sanity/client";
+import { client } from "@/components/sanity/client";
 import imageUrlBuilder from "@sanity/image-url";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 
