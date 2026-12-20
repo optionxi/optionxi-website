@@ -63,6 +63,7 @@ jobs:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script_stop: true
           envs: IMAGE,GH_USER,GH_TOKEN
           script: |
             echo "$GH_TOKEN" | docker login ghcr.io -u "$GH_USER" --password-stdin
