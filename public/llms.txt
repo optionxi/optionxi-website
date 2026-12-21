@@ -3,8 +3,8 @@
 > OptionXi is India's open-source virtual (paper) trading platform for learning the stock market. It offers NSE stock and options screeners, price and breakout alerts, heatmaps, AI-picked stocks, backtesting and a strategy/algo builder. All trading is virtual and no real money is placed. Educational content only, not investment advice. Not affiliated with NSE or BSE.
 
 - Audience: learners and retail traders in India
-- Plans: Free (₹0), Pro (₹800/month), Algo (₹1500/month) [confirm]
-- WhatsApp breakout alerts: 7-day free trial [confirm they are live]
+- Plans: Free (₹0), Pro (₹800/month), Algo (₹1500/month)
+- WhatsApp breakout alerts: 7-day free trial
 - Apps: Android on Google Play; web terminal at app.optionxi.com
 
 ## Product
