@@ -1,199 +1,165 @@
 'use client';
 
 import React from 'react';
-import { Zap, Server, Scale, Code, CheckCircle, DollarSign, Award, Image } from 'lucide-react';
+import { Check, Download, Phone, Mail, MapPin } from 'lucide-react';
+
+const modules = [
+  { name: 'Academics', tone: 'bg-[#dcefe6]', items: [
+    ['Admissions', 'Track every inquiry through to enrolment.'],
+    ['Programs', 'Define courses, batches and academic terms.'],
+    ['Timetabling', 'Schedule rooms and instructors without clashes.'],
+    ['Assessments', 'Set GPA/CGPA scales and exam schedules.'],
+    ['Report cards', 'Generate grade cards in one click.'],
+    ['Attendance', 'Mark on mobile, with automatic parent alerts.'],
+  ] },
+  { name: 'HR and payroll', tone: 'bg-[#fdebc4]', items: [
+    ['Staff records', 'Teaching and non-teaching profiles.'],
+    ['Leave', 'Online applications and approvals.'],
+    ['Payroll', 'Salary slips from attendance and tax rules.'],
+    ['Expense claims', 'Digital submission and reimbursement.'],
+    ['Recruitment', 'Follow applicants through hiring.'],
+    ['Appraisals', 'Run staff performance reviews.'],
+  ] },
+  { name: 'Portals', tone: 'bg-[#dde6fb]', items: [
+    ['Students', 'View attendance, grades and timetables.'],
+    ['Parents', 'Follow progress and pay fees.'],
+    ['Faculty', 'Mark attendance and grades remotely.'],
+    ['Alumni', 'Stay in touch with former students.'],
+  ] },
+  { name: 'Finance', tone: 'bg-[#f9dfd6]', items: [
+    ['Fees', 'Recurring invoices, fines and payment tracking.'],
+    ['Accounting', 'General ledger, balance sheet and P&L.'],
+    ['Assets', 'Track computers, lab equipment and furniture.'],
+    ['Purchasing', 'Procure stationery and campus supplies.'],
+  ] },
+];
+
+const screens = [
+  ['46af048c-749f-41f7-8d10-47e4fa643592', 'Class scheduling', 'Match instructors, courses, rooms and time slots.'],
+  ['78263a31-eb9f-45f0-a7a4-486f75c2b774', 'Student profile', 'Bio-data, guardians and academic history in one place.'],
+  ['7dcf7e7b-a003-4520-a41e-84ca553e7f0d', 'Fee setup', 'Structures, discounts, scholarships and invoicing.'],
+  ['0640c623-bc81-4308-a15d-53a5977d5011', 'Student portal', 'Timetables, report cards and online fee payment.'],
+];
+
+const comparison = [
+  ['Licence', 'Proprietary, paid per student', 'Open source (GPL)'],
+  ['Integration', 'Academic focus only', 'Built-in accounting, HR and purchasing'],
+  ['Customisation', 'Rigid, vendor dependent', 'Low-code DocTypes'],
+  ['Technology', 'Ruby on Rails (older)', 'Python and JavaScript'],
+];
+
+const stories = [
+  ['Sandra Shroff Gnyan Dham School', 'Runs operations for 2,000+ students, saving 15 admin hours a week and collecting fees digitally.', 'https://frappe.io/stories/Sandra%20Shroff%20Gnyan%20Dham%20School'],
+  ['Walnut Schools, India', 'Moved admissions, fees, inventory, LMS, HR, payroll and parent support into one system.', 'https://frappe.io/stories/Walnut%20Schools'],
+];
+
+const included = [
+  'ERPNext and Education module', 'Student and faculty database',
+  'Fee management and invoicing', 'Attendance and report cards',
+  'Learning management system', 'Student and parent portal',
+  'Android and iOS app (Flutter)', 'Payment gateway integration',
+  'WhatsApp notifications', 'Priority on-premise support',
+];
+
+const H2 = ({ children }: { children: React.ReactNode }) => (
+  <h2 className="display text-3xl md:text-5xl font-bold tracking-tight mb-8">{children}</h2>
+);
 
 export default function ERPNextProposal() {
-  const features = [
-    {
-      category: "🎓 Core Academics & Student Administration",
-      items: [
-        { title: "Admission Lifecycle", desc: "Track form Inquiry to Enrollment." },
-        { title: "Program Management", desc: "Define courses, batches, and academic terms." },
-        { title: "Timetabling", desc: "Conflict-free scheduling for rooms and instructors." },
-        { title: "Assessment Plan", desc: "Create grading scales (GPA/CgPA) and exam schedules." },
-        { title: "Report Cards", desc: "One-click generation of professional grade cards." },
-        { title: "Attendance", desc: "Mobile-based marking and automated parent alerts." }
-      ]
-    },
-    {
-      category: "💥 Human Resources (HR) & Payroll",
-      items: [
-        { title: "Employee Database", desc: "Manage all staff profiles (teaching/non-teaching)." },
-        { title: "Leave Management", desc: "Automated leave applications and approval workflows." },
-        { title: "Payroll Processing", desc: "Generate salary slips based on attendance and tax rules." },
-        { title: "Expense Claims", desc: "Digital submission and reimbursement for faculty expenses." },
-        { title: "Recruitment", desc: "Track job applicants and faculty hiring pipelines." },
-        { title: "Performance Review", desc: "Define and track staff appraisal cycles." }
-      ]
-    },
-    {
-      category: "💻 Web Portals & Communication",
-      items: [
-        { title: "Student Portal", desc: "Secure login for students to view attendance and grades." },
-        { title: "Parent Access", desc: "Guardians can track child performance and pay fees." },
-        { title: "Faculty Portal", desc: "Teachers can mark attendance and update grades remotely." },
-        { title: "Alumni Management", desc: "Maintain and engage with former students." }
-      ]
-    },
-    {
-      category: "💰 Finance & Core ERP",
-      items: [
-        { title: "Fee Management", desc: "Recurring invoices, fine automation, and payment tracking." },
-        { title: "Accounting", desc: "Full general ledger, balance sheet, and P&L generation." },
-        { title: "Asset Management", desc: "Track computers, lab equipment, and furniture." },
-        { title: "Purchasing", desc: "Manage procurement of stationary and campus supplies." }
-      ]
-    }
-  ];
-
-  const visuals = [
-    {
-      url: "https://github.com/user-attachments/assets/46af048c-749f-41f7-8d10-47e4fa643592",
-      caption: "Smart Class Scheduling: ERPNext auto-generates conflict-free timetables by matching instructors, courses, rooms, and available time slots."
-    },
-    {
-      url: "https://github.com/user-attachments/assets/78263a31-eb9f-45f0-a7a4-486f75c2b774",
-      caption: "Student 360° Profile: Manage bio-data, guardian details, address, and academic history in one place."
-    },
-    {
-      url: "https://github.com/user-attachments/assets/7dcf7e7b-a003-4520-a41e-84ca553e7f0d",
-      caption: "Advanced Fee Configuration: Handle complex structures, discounts, scholarships, and automated invoicing."
-    },
-    {
-      url: "https://github.com/user-attachments/assets/0640c623-bc81-4308-a15d-53a5977d5011",
-      caption: "Student Self-Service Portal: Students can view timetables, download report cards, and pay fees online."
-    }
-  ];
-
-  const comparison = [
-    { feature: "License Type", careerbook: "Proprietary / Paid per student", erpnext: "100% Open Source (GPL)", winner: true },
-    { feature: "Integration", careerbook: "Academic Focus Only", erpnext: "Native Accounting, HR & Buying", winner: true },
-    { feature: "Customization", careerbook: "Rigid / Vendor Dependent", erpnext: "High (Low-code DocTypes)", winner: true },
-    { feature: "Tech Stack", careerbook: "Ruby on Rails (Older)", erpnext: "Python & JavaScript (Modern)", winner: true }
-  ];
-
-  const techStack = [
-    { name: "Frappe Framework", desc: "Full-stack Python & JS" },
-    { name: "ERPNext", desc: "Accounting & Inventory Core" },
-    { name: "Frappe UI", desc: "Modern Vue-based Interface" }
-  ];
-
   return (
-    <div className="min-h-screen bg-gray-100">
-      {/* Print Button - Fixed position, hidden on print */}
-      <button 
+    <main className="proposal min-h-screen bg-[#f7f8f5] text-[#12302b]">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap');
+        .proposal { font-family: Figtree, system-ui, sans-serif; }
+        .proposal .display { font-family: 'Bricolage Grotesque', Figtree, sans-serif; }
+        @media print {
+          .proposal { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          .keep { break-inside: avoid; }
+        }
+      `}</style>
+
+      <button
         onClick={() => window.print()}
-        className="fixed bottom-4 left-4 sm:bottom-8 sm:left-8 bg-slate-900 text-white px-4 py-2 sm:px-6 sm:py-3 rounded-full font-semibold text-sm sm:text-base shadow-xl hover:bg-slate-800 transition-all z-50 flex items-center gap-2 print:hidden"
+        className="print:hidden fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-[#12302b] px-5 py-3 font-semibold text-white shadow-lg hover:bg-[#1f7a5c] focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#f2b134]"
       >
-        <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
-        </svg>
-        Download PDF
+        <Download className="h-4 w-4" /> Download PDF
       </button>
 
-      {/* Main Container - max-w-full on mobile, fixed width for desktop/print */}
-      <div className="max-w-full md:max-w-6xl mx-auto bg-white shadow-2xl">
-        
-        {/* Header */}
-        <header className="bg-gradient-to-br from-slate-800 to-slate-900 text-white px-6 py-10 md:px-12 md:py-16 border-b-8 border-blue-600">
-          <div className="text-amber-500 text-xs sm:text-sm font-bold uppercase tracking-widest mb-2 md:mb-4">
-            Proposal for Digital Transformation
-          </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold mb-3 md:mb-4 leading-snug md:leading-tight">
-            Campus ERP Implementation
+      <div className="mx-auto max-w-5xl px-5 md:px-10">
+        <header className="py-12 md:py-20">
+          <p className="mb-6 font-semibold text-[#1f7a5c]">A proposal from OptionXi</p>
+          <h1 className="display text-5xl md:text-8xl font-extrabold leading-[0.95] tracking-tight">
+            One system for the whole campus
           </h1>
-          <p className="text-slate-200 max-w-3xl text-sm sm:text-lg">
-            A comprehensive proposal to implement the <strong>ERPNext Education Module</strong>—unifying your Academic, Financial, and HR operations into a single, intelligent platform, built on the robust Frappe Framework.
-          </p>
-        </header>
-
-        {/* Vision Section */}
-        <section className="px-6 py-8 md:px-12 md:py-10 border-b border-slate-200">
-          <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-bold text-slate-900 mb-4 md:mb-6 pb-2 md:pb-3 border-b-2 border-slate-200">
-            <Zap className="w-6 h-6 sm:w-7 sm:h-7 text-blue-600" />
-            The Vision: A Connected Campus
-          </h2>
-          <p className="text-slate-600 mb-3 text-sm sm:text-base text-justify">
-            In today&apos;s educational landscape, fragmented data is the enemy of efficiency. When admissions are on paper, fees in Excel, and grades in a legacy system, administration slows down. This system eliminates data silos instantly.
-          </p>
-          <p className="text-slate-600 text-sm sm:text-base text-justify">
-            Our solution utilizes <strong>ERPNext Education</strong>, a world-class open-source ERP used by thousands of institutions globally. It serves as a &quot;Single Source of Truth,&quot; connecting every stakeholder—Students, Parents, Faculty, and Admin—seamlessly with real-time reporting and automation.
-          </p>
-        </section>
-
-        {/* Functional Modules */}
-        <section className="px-6 py-8 md:px-12 md:py-10 border-b border-slate-200">
-          <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-bold text-slate-900 mb-4 md:mb-6 pb-2 md:pb-3 border-b-2 border-slate-200">
-            <Server className="w-6 h-6 sm:w-7 sm:h-7 text-blue-600" />
-            Functional Modules (ERPNext & Frappe Education)
-          </h2>
-          <p className="text-slate-600 mb-6 text-sm sm:text-base">
-            Our implementation includes the full core ERPNext suite alongside the specialized Education module, ensuring comprehensive coverage of all institutional processes.
+          <p className="mt-6 max-w-2xl text-lg md:text-xl leading-relaxed">
+            We will set up ERPNext Education to bring academics, fees, accounts and HR together, built on the open-source Frappe Framework.
           </p>
 
-          {features.map((section, idx) => (
-            <div key={idx} className="mb-8 md:mb-10">
-              <h3 className="text-xl sm:text-2xl font-bold text-blue-600 mb-3 border-l-4 border-amber-500 pl-3 md:pl-4">
-                {section.category}
-              </h3>
-              {/* Responsive Grid: single column on mobile, two columns on desktop */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {section.items.map((item, itemIdx) => (
-                  <div key={itemIdx} className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                    <div className='text-sm sm:text-base'>
-                      <strong className="text-slate-900">{item.title}:</strong>
-                      <span className="text-slate-600"> {item.desc}</span>
-                    </div>
-                  </div>
+          <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-1.5">
+            {modules.map((m) => (
+              <div key={m.name} className={`${m.tone} rounded-md p-4`}>
+                <p className="display text-xl font-bold mb-3">{m.name}</p>
+                {m.items.slice(0, 4).map(([t]) => (
+                  <p key={t} className="border-t border-[#12302b]/15 py-1.5 text-sm">{t}</p>
                 ))}
               </div>
+            ))}
+          </div>
+        </header>
+
+        <section className="py-12 border-t-2 border-[#12302b]">
+          <H2>Stop re-entering the same data</H2>
+          <p className="max-w-2xl text-lg leading-relaxed">
+            When admissions sit on paper, fees in Excel and grades in an old system, the office slows down. Here, students, parents, faculty and administrators work from one record, with live reports.
+          </p>
+        </section>
+
+        <section className="py-12">
+          <H2>What your campus gets</H2>
+          {modules.map((m) => (
+            <div key={m.name} className="keep grid md:grid-cols-[220px_1fr] gap-4 border-t border-[#12302b]/20 py-8">
+              <h3 className="display text-2xl font-bold">
+                <span className={`${m.tone} rounded px-2 py-1`}>{m.name}</span>
+              </h3>
+              <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-5">
+                {m.items.map(([t, d]) => (
+                  <div key={t}>
+                    <dt className="font-semibold">{t}</dt>
+                    <dd className="text-[#12302b]/70">{d}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           ))}
         </section>
 
-        {/* Visual Showcase */}
-        <section className="px-6 py-8 md:px-12 md:py-10 border-b border-slate-200">
-          <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-bold text-slate-900 mb-4 md:mb-6 pb-2 md:pb-3 border-b-2 border-slate-200">
-            <Image className="w-6 h-6 sm:w-7 sm:h-7 text-blue-600" />
-            Visual Showcase: Platform Capabilities
-          </h2>
-
-          {visuals.map((visual, idx) => (
-            <div key={idx} className="mb-6 md:mb-8 border border-slate-200 rounded-lg overflow-hidden shadow-md">
-              {/* Image URL remains the same, but the container ensures it fits */}
-              <img src={visual.url} alt={`Platform screenshot ${idx + 1}`} className="w-full h-auto" />
-              <div className="bg-slate-50 px-4 py-3 md:px-5 border-t border-slate-200 text-center">
-                <p className="text-xs sm:text-sm font-semibold text-slate-700">{visual.caption}</p>
-              </div>
-            </div>
-          ))}
+        <section className="py-12">
+          <H2>See it at work</H2>
+          <div className="grid md:grid-cols-2 gap-8">
+            {screens.map(([id, title, text]) => (
+              <figure key={id} className="keep">
+                <img src={`https://github.com/user-attachments/assets/${id}`} alt={title} className="w-full rounded-lg border border-[#12302b]/20" />
+                <figcaption className="mt-3"><strong>{title}.</strong> {text}</figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
 
-        {/* Comparison Table */}
-        <section className="px-6 py-8 md:px-12 md:py-10 border-b border-slate-200">
-          <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-bold text-slate-900 mb-4 md:mb-6 pb-2 md:pb-3 border-b-2 border-slate-200">
-            <Scale className="w-6 h-6 sm:w-7 sm:h-7 text-blue-600" />
-            Why ERPNext vs. Careerbook
-          </h2>
-          <div className="overflow-x-auto rounded-lg border border-slate-200">
-            <table className="min-w-full">
+        <section className="py-12">
+          <H2>ERPNext compared with Careerbook</H2>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[520px] text-left">
               <thead>
-                <tr className="bg-slate-100 text-xs sm:text-sm">
-                  <th className="px-3 py-3 md:px-4 md:py-4 text-left font-semibold text-slate-900">Feature</th>
-                  <th className="px-3 py-3 md:px-4 md:py-4 text-left font-semibold text-slate-900">Careerbook</th>
-                  <th className="px-3 py-3 md:px-4 md:py-4 text-left font-semibold text-slate-900">ERPNext Education</th>
+                <tr className="border-b-2 border-[#12302b]">
+                  <th className="p-3" /><th className="p-3">Careerbook</th><th className="p-3 bg-[#dcefe6]">ERPNext</th>
                 </tr>
               </thead>
-              <tbody className='text-xs sm:text-sm'>
-                {comparison.map((row, idx) => (
-                  <tr key={idx} className="border-t border-slate-200">
-                    <td className="px-3 py-3 md:px-4 md:py-4 font-semibold text-slate-900">{row.feature}</td>
-                    <td className="px-3 py-3 md:px-4 md:py-4 text-slate-600">{row.careerbook}</td>
-                    <td className={`px-3 py-3 md:px-4 md:py-4 font-semibold ${row.winner ? 'bg-green-50 text-green-800' : 'text-slate-600'}`}>
-                      {row.erpnext}
-                    </td>
+              <tbody>
+                {comparison.map(([f, a, b]) => (
+                  <tr key={f} className="border-b border-[#12302b]/20">
+                    <th className="p-3">{f}</th>
+                    <td className="p-3 text-[#12302b]/70">{a}</td>
+                    <td className="p-3 bg-[#dcefe6] font-semibold">{b}</td>
                   </tr>
                 ))}
               </tbody>
@@ -201,150 +167,50 @@ export default function ERPNextProposal() {
           </div>
         </section>
 
-        {/* Tech Stack */}
-        <section className="px-6 py-8 md:px-12 md:py-10 border-b border-slate-200">
-          <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-bold text-slate-900 mb-4 md:mb-6 pb-2 md:pb-3 border-b-2 border-slate-200">
-            <Code className="w-6 h-6 sm:w-7 sm:h-7 text-blue-600" />
-            Under the Hood
-          </h2>
-          <p className="text-slate-600 mb-6 text-sm sm:text-base">
-            Frappe Education is built on a modern, robust technology stack ensuring scalability and security.
-          </p>
-          {/* Responsive Grid: single column on mobile, three columns on desktop */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-            {techStack.map((tech, idx) => (
-              <div key={idx} className="bg-slate-100 border border-slate-200 rounded-lg px-4 py-3 md:px-6 md:py-5 text-center">
-                <div className="font-bold text-sm md:text-base text-slate-900 mb-1">{tech.name}</div>
-                <div className="text-xs md:text-sm text-slate-600">{tech.desc}</div>
+        <section className="py-12">
+          <H2>Schools already using it</H2>
+          <div className="grid md:grid-cols-2 gap-8">
+            {stories.map(([name, text, url]) => (
+              <div key={name} className="keep border-t-4 border-[#f2b134] pt-4">
+                <h3 className="display text-xl font-bold">{name}</h3>
+                <p className="my-2 text-[#12302b]/80">{text}</p>
+                <a href={url} className="font-semibold text-[#1f7a5c] underline">Read Frappe’s case study</a>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Success Stories */}
-        <section className="px-6 py-8 md:px-12 md:py-10 border-b border-slate-200">
-          <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-bold text-slate-900 mb-4 md:mb-6 pb-2 md:pb-3 border-b-2 border-slate-200">
-            <Award className="w-6 h-6 sm:w-7 sm:h-7 text-blue-600" />
-            Proven Success
-          </h2>
-
-          <div className="bg-slate-50 border-l-4 border-blue-600 rounded-xl p-4 md:p-6 mb-5">
-            <h4 className="text-lg md:text-xl font-bold text-slate-900 mb-2">Sandra Shroff Gnyan Dham School</h4>
-            <p className="text-slate-600 mb-3 text-sm sm:text-base">
-              Streamlined operations for 2,000+ students, reducing administrative workload by 15 hours/week and digitizing fee collection.
-            </p>
-            <a href="https://frappe.io/stories/Sandra%20Shroff%20Gnyan%20Dham%20School" className="text-blue-600 font-semibold text-xs sm:text-sm hover:underline">
-              Read Case Study →
-            </a>
-          </div>
-
-          <div className="bg-slate-50 border-l-4 border-blue-600 rounded-xl p-4 md:p-6">
-            <h4 className="text-lg md:text-xl font-bold text-slate-900 mb-2">Walnut Schools (K-12 Education, India)</h4>
-            <p className="text-slate-600 mb-3 text-sm sm:text-base">
-              Streamlined parent communication, ticketing & support workflows using ERPNext + Frappe Helpdesk & Wiki — resulting in faster responses, better record-keeping, and overall smoother operations. 100% of school operations including admissions, student management, fees, inventory, LMS, HR, payroll and more moved into one unified system.
-            </p>
-            <a href="https://frappe.io/stories/Walnut%20Schools" className="text-blue-600 font-semibold text-xs sm:text-sm hover:underline">
-              Read Case Study →
-            </a>
+        <section className="keep my-12 overflow-hidden rounded-2xl bg-[#12302b] text-white">
+          <div className="grid md:grid-cols-2 gap-10 p-7 md:p-12">
+            <div>
+              <h2 className="display text-3xl font-bold">One plan, everything included</h2>
+              <p className="display mt-6 text-6xl md:text-7xl font-extrabold text-[#f2b134]">₹4,000</p>
+              <p className="text-lg">per month</p>
+              <div className="mt-8 border-t border-white/25 pt-5">
+                <p className="text-2xl font-semibold">₹8,999 one-time setup</p>
+                <p className="mt-2 text-white/80">Server setup, data migration, fee configuration and <strong className="text-white">7 days of staff training</strong>.</p>
+              </div>
+            </div>
+            <ul className="space-y-3">
+              {included.map((f) => (
+                <li key={f} className="flex gap-3">
+                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-[#f2b134]" /> {f}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        {/* Pricing */}
-        <section className="px-6 py-8 md:px-12 md:py-10">
-          <h2 className="flex items-center gap-3 text-2xl sm:text-3xl font-bold text-slate-900 mb-4 md:mb-6 pb-2 md:pb-3 border-b-2 border-slate-200">
-            <DollarSign className="w-6 h-6 sm:w-7 sm:h-7 text-blue-600" />
-            Investment & Pricing Plans
-          </h2>
-
-          <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 md:p-6 mb-8 flex flex-col sm:flex-row justify-between items-center sm:items-start text-center sm:text-left">
-            <div>
-              <h4 className="text-lg md:text-xl font-bold text-blue-900 mb-2">🚀 One-Time Onboarding & Setup Fee</h4>
-              <p className="text-slate-700 text-sm sm:text-base">
-                Includes Server Provisioning, Master Data Migration, Fee Structure Configuration, and <strong>3 Days of Intensive Staff Training.</strong>
-              </p>
-            </div>
-            <div className="text-3xl md:text-4xl font-extrabold text-slate-900 mt-4 sm:mt-0">₹8,999</div>
+        <footer className="keep border-t-2 border-[#12302b] py-10">
+          <p className="display text-3xl font-bold mb-4">Let’s plan your rollout</p>
+          <div className="flex flex-col md:flex-row gap-3 md:gap-8">
+            <a href="tel:+919496672190" className="flex items-center gap-2"><Phone className="h-4 w-4" /> +91 94966 72190</a>
+            <a href="mailto:jibin@optionxi.com" className="flex items-center gap-2"><Mail className="h-4 w-4" /> jibin@optionxi.com</a>
+            <span className="flex items-center gap-2"><MapPin className="h-4 w-4" /> Palakkad, Kerala</span>
           </div>
-
-          {/* Responsive Grid: single column on mobile, two columns on desktop */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-            {/* Standard Plan */}
-            <div className="relative bg-gradient-to-br from-blue-50 to-white border-2 border-blue-600 rounded-xl p-6 md:p-8 shadow-lg md:transform md:scale-105">
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold tracking-wider">
-                RECOMMENDED
-              </span>
-              <h3 className="text-xl md:text-2xl font-bold text-slate-900 mb-2">Standard</h3>
-              <p className="text-slate-600 mb-4 md:mb-6 min-h-[48px] text-sm sm:text-base">
-                Perfect for small to mid-sized colleges or schools starting their digital transformation journey.
-              </p>
-              <div className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 md:mb-6">
-                ₹3,399 <span className="text-sm md:text-base font-medium text-slate-600">/month</span>
-              </div>
-              <ul className="space-y-3 text-sm sm:text-base">
-                {["Core ERPNext & Education Module", "Student & Faculty Database", "Fee Management & Invoicing", "Basic Attendance Tracking", "Standard Report Cards & GPA", "Standard Support (Remote)"].map((feature, idx) => (
-                  <li key={idx} className="flex items-center gap-2 text-slate-700">
-                    <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-green-600 flex-shrink-0" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Premium Plan */}
-            <div className="bg-white border border-slate-200 rounded-xl p-6 md:p-8 shadow-md">
-              <h3 className="text-xl md:text-2xl font-bold text-slate-900 mb-2">Premium</h3>
-              <p className="text-slate-600 mb-4 md:mb-6 min-h-[48px] text-sm sm:text-base">
-                Full-stack solution for modern institutions requiring comprehensive e-learning and advanced communication.
-              </p>
-              <div className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 md:mb-6">
-                ₹6,999 <span className="text-sm md:text-base font-medium text-slate-600">/month</span>
-              </div>
-              <ul className="space-y-3 text-sm sm:text-base">
-                {["Everything in Standard", "Integrated Learning Management System (LMS)", "Custom Student/Parent Portal", "Flutter Mobile App (iOS/Android)", "Payment Gateway Integration", "WhatsApp API Integration (Notifications)", "Priority Support (On premise)"].map((feature, idx) => (
-                  <li key={idx} className="flex items-center gap-2 text-slate-700">
-                    <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-green-600 flex-shrink-0" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* Footer */}
-        <footer className="bg-slate-900 text-white">
-          {/* Responsive Grid: single column on mobile, two columns on desktop */}
-          <div className="px-6 py-8 md:px-12 md:py-12 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
-            <div>
-              <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">ERPNext Education</h2>
-              <p className="text-slate-300 max-w-md text-sm sm:text-base">
-                Empowering institutions with open-source technology. Streamline your administration, engage your students, and secure your data with our managed education solutions.
-              </p>
-            </div>
-            <div>
-              <h4 className="text-base md:text-lg font-bold text-amber-500 mb-3 md:mb-4">Contact Us</h4>
-              <div className="space-y-3 text-slate-200 text-sm sm:text-base">
-                <div className="flex items-center gap-2">
-                  <span>📞</span> +919496672190
-                </div>
-                <div className="flex items-center gap-2">
-                  <span>✉️</span> 
-                  <a href="mailto:jibin@optionxi.com" className="text-blue-400 hover:underline">
-                    jibin@optionxi.com
-                  </a>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span>📍</span> Palakkad, Kerala
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="bg-slate-950 bg-opacity-50 px-6 md:px-12 py-4 md:py-5 flex flex-col sm:flex-row justify-between text-xs sm:text-sm text-slate-400 text-center sm:text-left">
-            <span>© 2024 OptionXi. All Rights Reserved.</span>
-            <span>Powered by Frappe Technologies</span>
-          </div>
+          <p className="mt-8 text-sm text-[#12302b]/60">© 2026 OptionXi. Powered by Frappe Technologies.</p>
         </footer>
       </div>
-    </div>
+    </main>
   );
 }
