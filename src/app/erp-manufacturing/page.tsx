@@ -91,7 +91,7 @@ export default function ERPNextManufacturingProposal() {
 
       <button
         onClick={() => window.print()}
-        className="print:hidden fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-[#12302b] px-5 py-3 font-semibold text-white shadow-lg hover:bg-[#1f7a5c] focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#f2b134]"
+        className="print:hidden fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-full bg-[#12302b] px-5 py-3 font-semibold text-white shadow-lg hover:bg-[#1f7a5c] focus-visible:outline focus-visible:outline-4 focus-visible:outline-[#f2b134]"
       >
         <Download className="h-4 w-4" /> Download PDF
       </button>
