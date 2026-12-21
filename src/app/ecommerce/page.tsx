@@ -196,20 +196,31 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="bg-emerald-950 text-white">
-        <div className={`${section} grid gap-10 lg:grid-cols-2`}>
-          <div>
+      <section className={`${wrap} pb-20`}>
+        <div className="grid overflow-hidden rounded-3xl border border-slate-200 shadow-xl dark:border-slate-800 lg:grid-cols-5">
+          <div className="bg-emerald-950 p-8 text-white sm:p-10 lg:col-span-2">
             <h2 className={h2}>Let&apos;s set up your store</h2>
-            <p className="mt-3 text-emerald-100">Your choices are filled in. Add your details and send.</p>
-            <pre className="mt-6 whitespace-pre-wrap rounded-xl bg-emerald-900 p-4 font-sans text-sm">{text}</pre>
+            <p className="mt-3 text-emerald-100">Your plan is already filled in. Add your details and send.</p>
+            <dl className="mt-8 divide-y divide-emerald-800 border-y border-emerald-800">
+              {[["Plan", p.name], ...(i < 2 ? [["WhatsApp", CHATS[chat][0]]] : []), ["Monthly sales", inr(sales)], ["First-year cost", inr(cost(p))]].map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-4 py-3">
+                  <dt className="text-emerald-200">{k}</dt>
+                  <dd className="font-bold">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-8 text-sm text-emerald-200">Prefer to talk?</p>
+            {PHONE && <a href={`tel:+${PHONE}`} className="block font-bold hover:underline">+{PHONE}</a>}
+            <a href={mail} className="block font-bold hover:underline">{EMAIL}</a>
           </div>
-          <div className="space-y-3 rounded-2xl bg-white p-6 text-slate-900">
-            {([["name", "Your name"], ["phone", "Phone number"], ["shop", "What do you sell?"], ["note", "Anything else? Timeline, number of products"]] as const).map(([k, label]) => (
-              <input key={k} aria-label={label} placeholder={label} value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} className="w-full rounded-lg border border-slate-300 bg-white p-3" />
+          <div className="grid content-center gap-4 p-8 sm:grid-cols-2 sm:p-10 lg:col-span-3">
+            {([["name", "Your name"], ["phone", "Phone number"], ["shop", "What do you sell?"], ["note", "Anything else?"]] as const).map(([k, label]) => (
+              <label key={k} className={`text-sm font-semibold ${k === "shop" || k === "note" ? "sm:col-span-2" : ""}`}>
+                {label}
+                <input value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} className="mt-1 w-full rounded-lg border border-slate-300 bg-transparent p-3 font-normal outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600 dark:border-slate-700" />
+              </label>
             ))}
-            <a href={wa} target="_blank" rel="noopener noreferrer" className={`${btn} block bg-emerald-700 text-white`}>Send on WhatsApp</a>
-            <a href={mail} className={`${btn} block border border-slate-300`}>Send by email</a>
-            {PHONE && <a href={`tel:+${PHONE}`} className="block text-center text-sm underline">Or call +{PHONE}</a>}
+            <a href={wa} target="_blank" rel="noopener noreferrer" className={`${btn} bg-emerald-700 text-white hover:bg-emerald-800 sm:col-span-2`}>Send on WhatsApp</a>
           </div>
         </div>
       </section>
