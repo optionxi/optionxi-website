@@ -6,7 +6,9 @@ import {
   ArrowRight, Shield, BarChart3, Bell, Trophy, LineChart,
   Star, CheckCircle2, Github, ChevronRight, Users,
   GraduationCap, Lock, Sparkles,
-  BrainCircuit
+  BrainCircuit,
+  MessageCircle,
+  ChevronLeft
 } from "lucide-react";
 import IndicesTicker from "@/components/tickers/indices-ticker";
 import StockPicksSection from "@/components/web_portfolio/web_portfolio_optionxi";
@@ -352,7 +354,7 @@ export default function OptionXiLanding() {
       </section>
 
       {/* ---------------- Final CTA ---------------- */}
-     <FinalCta
+     {/* <FinalCta
         dark={dark}
         t={t}
         iconSrc={getSrc(
@@ -360,7 +362,170 @@ export default function OptionXiLanding() {
             ? { src: APP_ICON.light }
             : { src: APP_ICON.light, darkSrc: APP_ICON.dark }
         )}
-      />
+      /> */}
+      <AppShowcaseSection dark={dark} t={t} />
     </div>
+  );
+}
+import XiFoxMascot from "@/components/others/optionxi-mascot";
+import { useWhatsAppSignup, WhatsAppButton, WhatsAppStatus } from "@/components/hero-section/whatsapp-signup";
+
+type Theme = { sub: string; border: string; text: string };
+
+interface Props {
+  dark: boolean;
+  t: Theme;
+  onGoogleSignIn?: () => void;
+  whatsappEndpoint?: string;
+}
+
+// Files in public/screenshots (names are case-sensitive once deployed)
+const SHOTS = [
+  ["Home_Screen", "Home"],
+  ["Screener_Pro", "Screener Pro"],
+  ["AI_Nifty", "AI Nifty"],
+  ["Option_Chain", "Option chain"],
+  ["Stock_Alert", "Stock alerts"],
+  ["Practice_Trading", "Practice trading"],
+  ["LeaderBoard", "Leaderboard"],
+  ["Journals", "Journals"],
+].map(([file, label]) => ({ src: `/assets/screenshots/${file}.png`, label }));
+
+function Phone({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div className="relative">
+      {/* side buttons */}
+      <span className="absolute -left-[3px] top-[18%] h-8 w-[3px] rounded-l bg-slate-500" />
+      <span className="absolute -left-[3px] top-[27%] h-12 w-[3px] rounded-l bg-slate-500" />
+      <span className="absolute -right-[3px] top-[23%] h-16 w-[3px] rounded-r bg-slate-500" />
+      {/* metal rim, then black bezel, then screen */}
+      <div className="rounded-[2.6rem] bg-gradient-to-b from-slate-400 via-slate-600 to-slate-500 p-[2px] shadow-2xl shadow-slate-900/30">
+        <div className="rounded-[2.5rem] bg-black px-[7px] pb-[7px] pt-[18px] relative">
+          <span className="absolute left-1/2 top-[7px] h-[4px] w-14 -translate-x-1/2 rounded-full bg-slate-700" />
+          <img src={src} alt={alt} loading="lazy" className="block w-full h-auto rounded-[2rem]" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function GoogleLogo() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z" />
+      <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z" />
+      <path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.6 10.8l7.9-6.1z" />
+      <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z" />
+    </svg>
+  );
+}
+
+export  function AppShowcaseSection({
+  dark, t, onGoogleSignIn, whatsappEndpoint = "/api/whatsapp-signup",
+}: Props) {
+  const [active, setActive] = useState(0);
+  const wa = useWhatsAppSignup("landing-cta", whatsappEndpoint);
+  const wrap = (i: number) => (i + SHOTS.length) % SHOTS.length;
+
+  const handleGoogle = () => {
+    if (onGoogleSignIn) return onGoogleSignIn();
+    window.open("https://app.optionxi.com/login?provider=google", "_blank", "noreferrer");
+  };
+
+  const surface = dark ? "border-slate-700 bg-slate-900/70 text-slate-100" : "border-slate-200 bg-white text-slate-800";
+  const arrow = `rounded-full border p-2 ${surface} hover:border-emerald-500`;
+
+  return (
+    <section id="download" className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div
+        className="rounded-3xl border border-emerald-500/20 px-5 py-10 sm:p-12 grid lg:grid-cols-2 gap-12 items-center overflow-hidden"
+        style={{
+          background: dark
+            ? "linear-gradient(135deg, rgba(16,185,129,0.14), rgba(15,23,42,0.4))"
+            : "linear-gradient(135deg, rgba(16,185,129,0.12), rgba(248,250,252,1))",
+        }}
+      >
+        <div className="min-w-0 text-center lg:text-left">
+          <div className="flex justify-center lg:justify-start mb-3">
+            <XiFoxMascot size={110} />
+          </div>
+          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">
+            Start trading smarter, <span className="text-emerald-600">today</span>
+          </h2>
+          <p className={`${t.sub} text-base sm:text-lg mb-7`}>
+            Free to download. No real money at risk until you&apos;re ready. Open source, always.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+            <a href="https://play.google.com/store/apps/details?id=com.optionxi.app" target="_blank" rel="noreferrer">
+              <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" className="h-16 w-auto" />
+            </a>
+            <button type="button" onClick={handleGoogle}
+              className={`inline-flex items-center justify-center gap-3 rounded-xl border px-5 py-3 font-semibold ${surface} hover:border-emerald-500`}>
+              <GoogleLogo /> Continue with Google
+            </button>
+          </div>
+
+          <div className={`mt-6 rounded-2xl border p-5 text-left ${surface}`}>
+            {wa.showStatus ? (
+              <WhatsAppStatus wa={wa} t={t} />
+            ) : (
+              <>
+                <h3 className="flex items-center gap-2 font-semibold mb-1">
+                  <MessageCircle size={18} className="text-emerald-500 shrink-0" />
+                  Try trade alerts on WhatsApp, free for 7 days
+                </h3>
+                <p className={`${t.sub} text-sm mb-3`}>Live breakout alerts straight to your chat. No card, no spam, stop anytime.</p>
+                <WhatsAppButton wa={wa} className="w-full sm:w-auto rounded-lg px-5 py-3 text-sm" />
+                <p className={`mt-3 text-xs ${t.sub}`}>
+                  By sending the message you agree to receive WhatsApp messages from OptionXi. Educational content only, not investment advice.
+                </p>
+                {wa.status === "error" && <p className="text-red-500 text-xs mt-2" role="alert">{wa.error}</p>}
+              </>
+            )}
+          </div>
+
+          <a href="https://app.optionxi.com" target="_blank" rel="noreferrer"
+            className={`mt-5 inline-flex items-center gap-2 text-sm font-semibold ${t.text} hover:text-emerald-500`}>
+            <span className="w-2 h-2 rounded-full bg-emerald-500" /> Open web terminal <ChevronRight size={14} />
+          </a>
+        </div>
+
+        <div className="min-w-0">
+          <div className="flex items-center justify-center">
+            {[-1, 0, 1].map((o) => {
+              const shot = SHOTS[wrap(active + o)];
+              return o === 0 ? (
+                <div key={o} className="relative z-10 w-60 sm:w-64 shrink-0">
+                  <Phone src={shot.src} alt={`OptionXi ${shot.label} screen`} />
+                </div>
+              ) : (
+                <button key={o} type="button" onClick={() => setActive(wrap(active + o))}
+                  aria-label={`Show ${shot.label}`}
+                  className={`hidden sm:block w-48 shrink-0 scale-90 ${o < 0 ? "-mr-20" : "-ml-20"} brightness-75 hover:brightness-100 transition`}>
+                  <Phone src={shot.src} alt="" />
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-6 flex items-center justify-center gap-4">
+            <button type="button" aria-label="Previous screen" onClick={() => setActive(wrap(active - 1))} className={arrow}>
+              <ChevronLeft size={18} />
+            </button>
+            <p className="w-36 text-center font-semibold" aria-live="polite">{SHOTS[active].label}</p>
+            <button type="button" aria-label="Next screen" onClick={() => setActive(wrap(active + 1))} className={arrow}>
+              <ChevronRight size={18} />
+            </button>
+          </div>
+        </div>
+
+        <div className={`lg:col-span-2 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm ${t.sub}`}>
+          {([[Shield, "Open source & auditable"], [GraduationCap, "Built for learning"], [Lock, "No card needed to start"]] as const).map(([Icon, text]) => (
+            <span key={text} className="flex items-center gap-2"><Icon size={15} className="text-emerald-500" /> {text}</span>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
