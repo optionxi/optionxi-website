@@ -1,163 +1,559 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { Menu, X, Github, ArrowRight, Sun, Moon } from 'lucide-react'
+import { usePathname } from 'next/navigation'
+import {
+  Menu,
+  X,
+  Github,
+  ArrowRight,
+  Sun,
+  Moon,
+  ChevronDown,
+  ChartNoAxesCombined,
+  GraduationCap,
+  Factory,
+  Users,
+  ShoppingBag,
+  BookOpen,
+  Code2,
+  ShieldCheck,
+  FileText,
+  Building2,
+  type LucideIcon,
+} from 'lucide-react'
 import { useTheme } from 'next-themes'
 
+const GITHUB_URL = 'https://github.com/optionxi/optionxi-website'
+const LOGIN_URL = 'https://app.optionxi.com/login'
+
+type NavItem = {
+  name: string
+  description?: string
+  href: string
+  icon: LucideIcon
+}
+
+const products: NavItem[] = [
+  {
+    name: 'Trading',
+    description: 'Virtual trading and stock market analytics',
+    href: '/products',
+    icon: ChartNoAxesCombined,
+  },
+  {
+    name: 'ERP Campus',
+    description: 'Management for educational institutions',
+    href: '/erp-campus',
+    icon: GraduationCap,
+  },
+  {
+    name: 'ERP Manufacturing',
+    description: 'Streamline manufacturing operations',
+    href: '/erp-manufacturing',
+    icon: Factory,
+  },
+  {
+    name: 'CRM',
+    description: 'Manage customers and relationships',
+    href: '/crm',
+    icon: Users,
+  },
+  {
+    name: 'Ecommerce',
+    description: 'Build and manage online businesses',
+    href: '/ecommerce',
+    icon: ShoppingBag,
+  },
+]
+
+const resources: NavItem[] = [
+  {
+    name: 'Blogs',
+    description: 'Insights, updates and articles',
+    href: '/blogs',
+    icon: BookOpen,
+  },
+  {
+    name: 'Tech Stack',
+    description: 'Explore our technology',
+    href: '/tech-stack',
+    icon: Code2,
+  },
+]
+
+const company: NavItem[] = [
+  {
+    name: 'Privacy Policy',
+    href: '/privacy-policy',
+    icon: ShieldCheck,
+  },
+  {
+    name: 'Terms of Use',
+    href: '/terms-of-use',
+    icon: FileText,
+  },
+]
+
+type MenuName = 'products' | 'resources' | 'company'
+
 export default function Navbar() {
+  const pathname = usePathname()
+  const { theme, setTheme } = useTheme()
+
   const [isOpen, setIsOpen] = useState(false)
+  const [activeMenu, setActiveMenu] = useState<MenuName | null>(null)
+  const [mobileSection, setMobileSection] = useState<MenuName | null>('products')
   const [stars, setStars] = useState<number | null>(null)
   const [scrolled, setScrolled] = useState(false)
   const [mounted, setMounted] = useState(false)
-  const { theme, setTheme } = useTheme()
 
-  const navItems = [
-    { name: 'Blogs', href: '/blogs' },
-    { name: 'Privacy Policy', href: '/privacy-policy' },
-    { name: 'Terms Of Use', href: '/terms-of-use' },
-    { name: 'ERP Campus', href: '/erp-campus' },
-    { name: 'ERP Manufacturing', href: '/erp-manufacturing' },
-    { name: 'Ecommerce', href: '/ecommerce' },
-    { name: 'Tech Stack', href: '/tech-stack' },
-  ]
+  const navRef = useRef<HTMLElement>(null)
 
+  // Theme hydration and GitHub stars
   useEffect(() => {
     setMounted(true)
 
+    const controller = new AbortController()
+
     async function fetchStars() {
       try {
-        const res = await fetch('https://api.github.com/repos/optionxi/optionxi-website')
+        const res = await fetch(GITHUB_URL.replace('github.com', 'api.github.com/repos'), {
+          signal: controller.signal,
+          next: { revalidate: 3600 },
+        } as RequestInit)
+
+        if (!res.ok) return
+
         const data = await res.json()
-        setStars(data.stargazers_count)
-      } catch (err) {
-        console.error('Error fetching stars:', err)
+        setStars(data.stargazers_count ?? null)
+      } catch (error) {
+        if (error instanceof Error && error.name !== 'AbortError') {
+          console.error('Error fetching GitHub stars:', error)
+        }
       }
     }
+
     fetchStars()
 
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => controller.abort()
   }, [])
 
-  const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark')
+  // Scroll effect
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 8)
+    }
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  // Close desktop dropdown on outside click or Escape
+  useEffect(() => {
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        navRef.current &&
+        !navRef.current.contains(event.target as Node)
+      ) {
+        setActiveMenu(null)
+      }
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setActiveMenu(null)
+        setIsOpen(false)
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [])
+
+  // Close menus when navigating
+  useEffect(() => {
+    setIsOpen(false)
+    setActiveMenu(null)
+  }, [pathname])
+
+  const toggleTheme = () => {
+    setTheme(theme === 'dark' ? 'light' : 'dark')
+  }
+
+  const toggleDesktopMenu = (menu: MenuName) => {
+    setActiveMenu((current) => current === menu ? null : menu)
+  }
+
+  const toggleMobileSection = (menu: MenuName) => {
+    setMobileSection((current) => current === menu ? null : menu)
+  }
+
+  const isActive = (href: string) => {
+    return pathname === href || pathname.startsWith(`${href}/`)
+  }
+
+  const dropdownGroups = [
+    { id: 'products' as const, label: 'Products' },
+    { id: 'resources' as const, label: 'Resources' },
+    { id: 'company' as const, label: 'Company' },
+  ]
+
+  const renderDropdownItems = (menu: MenuName) => {
+    const items: NavItem[] =
+      menu === 'products'
+        ? products
+        : menu === 'resources'
+          ? resources
+          : company
+
+    return items.map((item) => {
+      const Icon = item.icon
+
+      return (
+        <Link
+          key={item.name}
+          href={item.href}
+          onClick={() => setActiveMenu(null)}
+          className={`group/item flex items-center gap-3 rounded-xl p-3 transition-colors hover:bg-muted ${
+            isActive(item.href) ? 'bg-muted' : ''
+          }`}
+        >
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors group-hover/item:bg-primary/10 group-hover/item:text-primary">
+            <Icon size={19} strokeWidth={1.8} />
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold text-foreground">
+              {item.name}
+            </span>
+
+            {item.description && (
+              <span className="mt-0.5 block text-xs leading-relaxed text-muted-foreground">
+                {item.description}
+              </span>
+            )}
+          </div>
+
+          <ArrowRight
+            size={14}
+            className="shrink-0 text-muted-foreground opacity-0 transition-all group-hover/item:translate-x-0.5 group-hover/item:opacity-100"
+          />
+        </Link>
+      )
+    })
+  }
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 backdrop-blur border-b transition-colors print:hidden ${
-        scrolled ? 'bg-background/90 border-border' : 'bg-background/70 border-transparent'
+      ref={navRef}
+      className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-all duration-300 print:hidden ${
+        scrolled
+          ? 'border-border bg-background/90 shadow-sm'
+          : 'border-transparent bg-background/70'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-16 flex items-center justify-between">
-          {/* Left: Logo + Brand */}
-          <Link href="/" className="flex items-center gap-2 group">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        {/* Main navbar */}
+        <div className="flex h-16 items-center justify-between">
+
+          {/* Logo */}
+          <Link
+            href="/"
+            aria-label="OptionXi home"
+            className="group flex shrink-0 items-center gap-2.5"
+          >
             <img
               src="/assets/images/logo_xi.png"
-              alt="OptionXi Logo"
-              className="w-8 h-8 rounded-lg transition-transform duration-300 group-hover:scale-110"
+              alt=""
+              width={36}
+              height={36}
+              className="h-9 w-9 rounded-lg object-contain transition-transform duration-300 group-hover:scale-105"
             />
-            <span className="font-bold text-lg tracking-tight text-foreground">
+
+            <span className="text-lg font-bold tracking-tight text-foreground">
               OptionXi
             </span>
           </Link>
 
-          {/* Desktop Navigation - TIGHTENED SPACING */}
-          <nav className="hidden md:flex items-center gap-5 text-sm font-medium">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="text-muted-foreground hover:text-primary transition-colors whitespace-nowrap"
-              >
-                {item.name}
-              </Link>
-            ))}
+          {/* Desktop navigation */}
+          <nav
+            aria-label="Main navigation"
+            className="hidden items-center gap-1 lg:flex"
+          >
+            {dropdownGroups.map((group) => {
+              const isExpanded = activeMenu === group.id
+
+              const items: NavItem[] =
+                group.id === 'products'
+                  ? products
+                  : group.id === 'resources'
+                    ? resources
+                    : company
+
+              const groupActive = items.some((item) => isActive(item.href))
+
+              return (
+                <div key={group.id} className="relative">
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    aria-haspopup="true"
+                    onClick={() => toggleDesktopMenu(group.id)}
+                    className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
+                      isExpanded || groupActive
+                        ? 'text-foreground'
+                        : 'text-muted-foreground'
+                    }`}
+                  >
+                    {group.label}
+
+                    <ChevronDown
+                      size={14}
+                      className={`transition-transform duration-200 ${
+                        isExpanded ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {/* Dropdown */}
+                  {isExpanded && (
+                    <div
+                      className={`absolute left-0 top-full z-50 mt-2 rounded-2xl border border-border bg-background p-2 shadow-xl animate-in fade-in slide-in-from-top-2 duration-150 ${
+                        group.id === 'products'
+                          ? 'w-[340px] xl:w-[390px]'
+                          : 'w-[280px]'
+                      }`}
+                    >
+                      {group.id === 'products' && (
+                        <div className="px-3 pb-2 pt-2">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                            Our Products
+                          </p>
+                        </div>
+                      )}
+
+                      {renderDropdownItems(group.id)}
+
+                      {group.id === 'products' && (
+                        <div className="mt-2 border-t border-border p-2">
+                          <p className="px-1 text-xs text-muted-foreground">
+                            Explore the OptionXi ecosystem.
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
           </nav>
 
-          {/* Right: Theme toggle + GitHub + Auth - TIGHTENED SPACING */}
+          {/* Right actions */}
           <div className="flex items-center gap-2">
+
             {/* Theme toggle */}
             <button
-              onClick={toggleTheme}
               type="button"
-              aria-label="Toggle theme"
-              className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors"
+              onClick={toggleTheme}
+              aria-label={
+                mounted
+                  ? `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`
+                  : 'Toggle theme'
+              }
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-foreground/30 hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
             >
-              {mounted && theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+              {mounted && theme === 'dark' ? (
+                <Sun size={16} />
+              ) : (
+                <Moon size={16} />
+              )}
             </button>
 
-            <a href="https://github.com/optionxi/optionxi-website"
+            {/* GitHub */}
+            <a
+              href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-foreground/30 text-xs font-medium transition-colors"
+              aria-label={`GitHub repository, ${stars ?? 'loading'} stars`}
+              className="hidden items-center gap-2 rounded-full border border-border px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:border-foreground/30 hover:bg-muted hover:text-foreground sm:inline-flex"
             >
-              <Github size={14} />
-              {stars !== null ? stars.toLocaleString() : '...'}
+              <Github size={15} />
+
+              <span>
+                {stars !== null ? stars.toLocaleString() : 'GitHub'}
+              </span>
             </a>
 
+            {/* Login */}
             <Link
-              href="https://app.optionxi.com/login"
-              className="hidden sm:inline-flex items-center gap-1.5 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold px-4 py-1.5 rounded-full transition-colors"
+              href={LOGIN_URL}
+              className="hidden items-center gap-2 rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:inline-flex"
             >
-              Login Now <ArrowRight size={13} />
+              Login
+              <ArrowRight size={14} />
             </Link>
 
-            {/* Mobile menu button */}
+            {/* Mobile menu toggle */}
             <button
-              onClick={() => setIsOpen(!isOpen)}
               type="button"
-              className="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border border-border text-muted-foreground hover:text-foreground transition-colors"
+              onClick={() => {
+                setIsOpen((current) => !current)
+                setActiveMenu(null)
+              }}
+              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-controls="mobile-menu"
               aria-expanded={isOpen}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary lg:hidden"
             >
-              <span className="sr-only">Open main menu</span>
-              {!isOpen ? <Menu size={16} /> : <X size={16} />}
+              {isOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu - IMPROVED SPACING */}
-      {isOpen && (
-        <div className="md:hidden border-t border-border bg-background" id="mobile-menu">
-          <div className="px-4 py-3 space-y-1">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                onClick={() => setIsOpen(false)}
-                className="block px-3 py-2.5 rounded-lg text-sm font-medium text-foreground/80 hover:bg-muted hover:text-primary transition-colors"
-              >
-                {item.name}
-              </Link>
-            ))}
+      {/* Mobile navigation */}
+      <div
+        id="mobile-menu"
+        aria-hidden={!isOpen}
+        className={`overflow-hidden border-t border-border bg-background transition-all duration-300 ease-in-out lg:hidden ${
+          isOpen
+            ? 'max-h-[calc(100dvh-4rem)] opacity-100'
+            : 'pointer-events-none max-h-0 border-transparent opacity-0'
+        }`}
+      >
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain px-4 pb-6 pt-3 sm:px-6">
 
-            <div className="mt-3 pt-3 border-t border-border space-y-2">
-              <a href="https://github.com/optionxi/optionxi-website"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between px-3 py-2.5 rounded-lg border border-border text-muted-foreground text-sm font-medium hover:bg-muted transition-colors"
-              >
-                <span className="flex items-center gap-2">
-                  <Github size={15} />
-                  GitHub Stars
-                </span>
-                <span>{stars !== null ? stars.toLocaleString() : '...'}</span>
-              </a>
+          {/* Mobile groups */}
+          {dropdownGroups.map((group) => {
+            const isExpanded = mobileSection === group.id
 
-              <Link
-                href="https://app.optionxi.com/login"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center justify-center gap-1.5 w-full bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors"
-              >
-                Login Now <ArrowRight size={14} />
-              </Link>
-            </div>
+            const items: NavItem[] =
+              group.id === 'products'
+                ? products
+                : group.id === 'resources'
+                  ? resources
+                  : company
+
+            return (
+              <div key={group.id} className="border-b border-border last:border-0">
+
+                <button
+                  type="button"
+                  aria-expanded={isExpanded}
+                  onClick={() => toggleMobileSection(group.id)}
+                  className="flex w-full items-center justify-between py-4 text-left text-sm font-semibold text-foreground"
+                >
+                  {group.label}
+
+                  <ChevronDown
+                    size={17}
+                    className={`text-muted-foreground transition-transform duration-200 ${
+                      isExpanded ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                <div
+                  className={`grid transition-all duration-200 ${
+                    isExpanded
+                      ? 'grid-rows-[1fr] pb-3 opacity-100'
+                      : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="space-y-1">
+                      {items.map((item) => {
+                        const Icon = item.icon
+
+                        return (
+                          <Link
+                            key={item.name}
+                            href={item.href}
+                            tabIndex={isExpanded ? 0 : -1}
+                            onClick={() => setIsOpen(false)}
+                            className={`flex items-center gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-muted ${
+                              isActive(item.href)
+                                ? 'bg-muted text-primary'
+                                : 'text-foreground'
+                            }`}
+                          >
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                              <Icon size={17} />
+                            </div>
+
+                            <div className="min-w-0 flex-1">
+                              <span className="block text-sm font-medium">
+                                {item.name}
+                              </span>
+
+                              {item.description && (
+                                <span className="mt-0.5 block text-xs text-muted-foreground">
+                                  {item.description}
+                                </span>
+                              )}
+                            </div>
+
+                            <ArrowRight
+                              size={14}
+                              className="text-muted-foreground"
+                            />
+                          </Link>
+                        )
+                      })}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+
+          {/* Mobile bottom actions */}
+          <div className="mt-5 space-y-3">
+
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between rounded-xl border border-border px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+            >
+              <span className="flex items-center gap-2.5">
+                <Github size={17} />
+                GitHub Repository
+              </span>
+
+              <span className="text-xs text-muted-foreground">
+                {stars !== null ? `${stars.toLocaleString()} stars` : 'View'}
+              </span>
+            </a>
+
+            <Link
+              href={LOGIN_URL}
+              onClick={() => setIsOpen(false)}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              Login to OptionXi
+              <ArrowRight size={16} />
+            </Link>
           </div>
+
+          {/* Mobile footer */}
+          <div className="mt-6 flex items-center justify-between text-xs text-muted-foreground">
+            <span>© {new Date().getFullYear()} OptionXi</span>
+            <span>Built for better technology.</span>
+          </div>
+
         </div>
-      )}
+      </div>
     </header>
   )
 }

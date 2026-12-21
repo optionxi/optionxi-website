@@ -1,272 +1,160 @@
-import React from 'react';
-import { 
-  TrendingUp, 
-  Bell, 
-  BarChart3, 
-  Filter, 
-  Volume2, 
-  Target, 
-  Shield, 
-  Smartphone, 
-  Trophy,
-  Clock,
-  Users,
-  Eye,
-  Play,
-  Star,
-  ArrowRight
-} from 'lucide-react';
+import type { Metadata } from 'next'
+import Image from 'next/image'
+import Link from 'next/link'
 
-const ProductsPage = () => {
-  const mainFeatures = [
-    {
-      icon: <Play className="w-8 h-8 text-emerald-400" />,
-      title: "Virtual Trading Simulator",
-      description: "Practice trading in NIFTY 50, BankNIFTY, and NIFTY Options with real market data. Trade during live market hours and even weekends using previous day's data.",
-      highlights: ["Zero financial risk", "Real-time market simulation", "Available 24/7"]
-    },
-    {
-      icon: <Bell className="w-8 h-8 text-blue-400" />,
-      title: "Smart Alerts & Notifications",
-      description: "Get instant alerts when stocks break higher highs and lower lows with customizable price alerts and real-time notifications.",
-      highlights: ["Customizable alerts", "Real-time notifications", "Price movement tracking"]
-    },
-    {
-      icon: <Filter className="w-8 h-8 text-purple-400" />,
-      title: "Advanced Stock Screeners",
-      description: "Discover stocks based on volume, price action, and technical indicators. Build personalized scanners with multiple criteria.",
-      highlights: ["Custom scanners", "Technical indicators", "Real-time filtering"]
-    },
-    {
-      icon: <BarChart3 className="w-8 h-8 text-orange-400" />,
-      title: "Market Trend Analysis",
-      description: "Track overall market sentiment with bullish and bearish indicators. Monitor top gainers, losers, and breakout patterns.",
-      highlights: ["Market sentiment analysis", "Breakout detection", "Performance tracking"]
-    },
-    {
-      icon: <Trophy className="w-8 h-8 text-yellow-400" />,
-      title: "Competitive Leaderboards",
-      description: "Compete with other traders in daily, weekly, and all-time rankings. Track performance, earn badges, and improve skills.",
-      highlights: ["Daily competitions", "Performance badges", "Skill improvement tracking"]
-    },
-    {
-      icon: <Eye className="w-8 h-8 text-cyan-400" />,
-      title: "In-Depth Stock Analysis",
-      description: "Get comprehensive technical and fundamental analysis with charts, option chains, and market depth for any stock.",
-      highlights: ["Technical analysis", "Option chain data", "Market depth insights"]
-    }
-  ];
+export const metadata: Metadata = {
+  title: 'Product | OptionXi',
+  description:
+    'Screen NSE stocks, practise trades with virtual money and review your results. OptionXi is a paper trading platform for learning the Indian stock market.',
+  alternates: { canonical: '/products' },
+}
 
-  const additionalFeatures = [
-    { icon: <Volume2 />, title: "Volume Analysis", desc: "Track unusual volume activity across sectors" },
-    { icon: <Target />, title: "Breakout Detection", desc: "Identify stocks with breakout potential" },
-    { icon: <TrendingUp />, title: "Top Gainers/Losers", desc: "Monitor best and worst performers" },
-    { icon: <Shield />, title: "Secure Login", desc: "Google authentication with Firebase" },
-    { icon: <Clock />, title: "Extended Hours", desc: "Trade post-market 4:00 PM – 10:15 PM" },
-    { icon: <Users />, title: "Community", desc: "Connect with fellow traders" }
-  ];
+const APP = 'https://app.optionxi.com'
+const PLAY = 'https://play.google.com/store/apps/details?id=com.optionxi.app'
 
-  // const comingSoonFeatures = [
-  //   {
-  //     icon: <Zap className="w-6 h-6 text-indigo-400" />,
-  //     title: "Algorithmic Trading",
-  //     description: "Simulate and backtest custom trading strategies with automated execution"
-  //   },
-  //   {
-  //     icon: <Search className="w-6 h-6 text-green-400" />,
-  //     title: "Open Source Platform",
-  //     description: "Full access to app code, UI, database, and trade engine for developers"
-  //   }
-  // ];
+const primary =
+  'rounded-lg bg-emerald-700 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600'
+const secondary =
+  'rounded-lg border border-border px-5 py-3 text-sm font-semibold hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600'
 
+const sessions = [
+  { time: '9:15 AM – 3:30 PM', name: 'Live market', note: 'Practise on the day’s prices', bar: 'bg-emerald-600' },
+  { time: '4:00 PM – 10:15 PM', name: 'Extended session', note: 'Practise after work or class', bar: 'bg-amber-500' },
+  { time: 'Weekends', name: 'Previous day’s data', note: 'Keep practising while NSE is shut', bar: 'bg-slate-400' },
+]
+
+const stages = [
+  {
+    title: 'Find a setup',
+    body: 'Narrow the market down to the few stocks worth a closer look.',
+    shot: 'Screener_Pro',
+    alt: 'Screener Pro with a custom 52-week high filter and matching stocks',
+    items: [
+      ['Screeners', 'Combine price, volume and technical filters, then save the screen.'],
+      ['Breakout and price alerts', 'See day high and day low breakouts as they happen.'],
+      ['Heatmap and movers', 'Check top gainers, losers and volume leaders.'],
+    ],
+  },
+  {
+    title: 'Practise the trade',
+    body: 'Place orders with virtual capital. No real money is ever at stake.',
+    shot: 'Practice_Trading',
+    alt: 'Practice trading watchlist of NIFTY 50 stocks',
+    items: [
+      ['Virtual trading', 'Trade NIFTY 50, BankNIFTY and NIFTY options.'],
+      ['Option chain', 'Pick an index or stock and filter strikes by your budget per lot.'],
+      ['Leaderboard', 'Compare your virtual returns with other learners.'],
+    ],
+  },
+  {
+    title: 'Review the result',
+    body: 'Work out what is paying off and what keeps costing you.',
+    shot: 'Journals',
+    alt: 'Journal analytics showing cumulative profit and loss and win rate',
+    items: [
+      ['Trade journal', 'Track cumulative P&L, win rate, average win and average loss.'],
+      ['Backtesting', 'Test a strategy on past data before you practise it.'],
+      ['Strategy builder', 'Turn your entry rules into a repeatable setup.'],
+    ],
+  },
+]
+
+const plans = [
+  ['Free', '₹0', 'Virtual trading, basic alerts, the standard screener and up to 3 saved backtests.'],
+  ['Pro', '₹800 / month', 'Pro screener, real-time alerts, option chain analytics and unlimited backtests.'],
+  ['Algo', '₹1500 / month', 'Everything in Pro, plus custom algo deployments.'],
+]
+
+function Phone({ shot, alt, className = '', priority = false }: { shot: string; alt: string; className?: string; priority?: boolean }) {
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-gray-900 via-gray-950 to-black py-20 px-4">
-        <div className="max-w-7xl mx-auto text-center relative">
-        
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-white via-gray-300 to-gray-500 bg-clip-text text-transparent">
-            Trade Platforms
-          </h1>
-          <p className="text-xl md:text-2xl text-gray-400 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Discover powerful trading tools designed for modern traders. Practice, learn, and master the Indian stock market with zero financial risk.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-           <a
-            href="https://play.google.com/store/apps/details?id=com.optionxi.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group transition-transform duration-300 hover:scale-105"
-          >
-            <img
-              src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
-              alt="Get it on Google Play"
-              className="h-20 md:h-24 w-auto"
-            />
-          </a>
-            <a
-            href="https://app.optionxi.com"
-            className="group inline-flex items-center space-x-3 px-8 py-4 bg-gray-800/50 hover:bg-gray-700/60 border border-gray-700/50 hover:border-gray-600/60 rounded-xl transition-all duration-300 text-white hover:text-blue-300"
-          >
-            <div className="flex items-center space-x-2">
-              <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-              <span className="text-lg font-medium">Launch Web Terminal</span>
-            </div>
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </a>
-          </div>
-        </div>
-      </section>
+    <Image
+      src={`/assets/screenshots/${shot}.png`}
+      alt={alt}
+      width={1206}
+      height={2622}
+      sizes="(max-width: 768px) 60vw, 280px"
+      priority={priority}
+      className={`h-auto rounded-[2rem] border border-border shadow-xl ${className}`}
+    />
+  )
+}
 
-      {/* Main Features */}
-      <section className="py-20 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-emerald-400 to-blue-400 bg-clip-text text-transparent">
-              Core Features
-            </h2>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-              Everything you need to become a successful trader, from virtual trading to advanced market analysis.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {mainFeatures.map((feature, index) => (
-              <div key={index} className="group bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-8 hover:border-gray-700 transition-all duration-300 hover:scale-105 hover:shadow-2xl">
-                <div className="bg-gray-800/50 w-16 h-16 rounded-xl flex items-center justify-center mb-6 group-hover:bg-gray-700/50 transition-colors">
-                  {feature.icon}
-                </div>
-                <h3 className="text-2xl font-bold mb-4 text-white group-hover:text-emerald-400 transition-colors">
-                  {feature.title}
-                </h3>
-                <p className="text-gray-400 mb-6 leading-relaxed">
-                  {feature.description}
-                </p>
-                <ul className="space-y-2">
-                  {feature.highlights.map((highlight, idx) => (
-                    <li key={idx} className="flex items-center gap-2 text-sm text-gray-300">
-                      <Star className="w-4 h-4 text-emerald-400 fill-current" />
-                      {highlight}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Additional Features Grid */}
-      <section className="py-20 px-4 bg-gray-900/30">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">
-              Additional Capabilities
-            </h2>
-            <p className="text-lg text-gray-400">
-              More tools to enhance your trading experience
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {additionalFeatures.map((feature, index) => (
-              <div key={index} className="bg-gray-800/40 backdrop-blur-sm border border-gray-700 rounded-xl p-6 hover:border-gray-600 transition-all duration-300 group">
-                <div className="flex items-center gap-4">
-                  <div className="text-emerald-400 group-hover:scale-110 transition-transform">
-                    {feature.icon}
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-white mb-1">{feature.title}</h3>
-                    <p className="text-sm text-gray-400">{feature.desc}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Mobile App Showcase */}
-      <section className="py-20 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="bg-gradient-to-r from-gray-900 to-gray-800 rounded-3xl p-8 md:p-16 border border-gray-700">
-            <div className="grid md:grid-cols-2 gap-12 items-center">
-              <div>
-                <div className="flex items-center gap-2 mb-4">
-                  <Smartphone className="w-6 h-6 text-emerald-400" />
-                  <span className="text-emerald-400 font-semibold">Mobile App</span>
-                </div>
-                <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
-                  Trade Anywhere, Anytime
-                </h2>
-                <p className="text-xl text-gray-400 mb-8 leading-relaxed">
-                  Access the full power of OptionXI on your mobile device. Practice trading during market hours or analyze stocks on weekends using previous day&apos;s data.
-                </p>
-                <ul className="space-y-4 mb-8">
-                  <li className="flex items-center gap-3 text-gray-300">
-                    <div className="w-2 h-2 bg-emerald-400 rounded-full"></div>
-                    Virtual trading in NIFTY 50, BankNIFTY & Options
-                  </li>
-                  <li className="flex items-center gap-3 text-gray-300">
-                    <div className="w-2 h-2 bg-emerald-400 rounded-full"></div>
-                    Live market hours: 9:15 AM – 3:30 PM
-                  </li>
-                  <li className="flex items-center gap-3 text-gray-300">
-                    <div className="w-2 h-2 bg-emerald-400 rounded-full"></div>
-                    Extended hours: 4:00 PM – 10:15 PM
-                  </li>
-                  <li className="flex items-center gap-3 text-gray-300">
-                    <div className="w-2 h-2 bg-emerald-400 rounded-full"></div>
-                    Weekend access with historical data
-                  </li>
-                </ul>
-                <a
-                  href="https://play.google.com/store/apps/details?id=com.optionxi.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group transition-transform duration-300 hover:scale-105"
-                >
-                  <img
-                    src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
-                    alt="Get it on Google Play"
-                    className="h-20 md:h-24 w-auto"
-                  />
-                </a>
-              </div>
-              <div className="relative">
-                <div className="bg-gradient-to-br from-emerald-500/20 to-blue-500/20 rounded-2xl p-8 border border-gray-700">
-                  <div className="bg-gray-800 rounded-lg p-6 mb-4">
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="text-sm text-gray-400">Portfolio Value</div>
-                      <div className="text-emerald-400 text-sm">+12.5%</div>
-                    </div>
-                    <div className="text-2xl font-bold text-white mb-2">₹1,25,430</div>
-                    <div className="text-sm text-emerald-400">+₹13,942 today</div>
-                  </div>
-                  <div className="space-y-3">
-                    {['RELIANCE', 'TCS', 'INFY'].map((stock, idx) => (
-                      <div key={idx} className="bg-gray-800 rounded-lg p-4 flex justify-between items-center">
-                        <div>
-                          <div className="font-semibold text-white">{stock}</div>
-                          <div className="text-sm text-gray-400">50 shares</div>
-                        </div>
-                        <div className="text-right">
-                          <div className="text-emerald-400 font-semibold">+2.3%</div>
-                          <div className="text-sm text-gray-400">₹2,450</div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+function Actions() {
+  return (
+    <div className="flex flex-wrap gap-3">
+      <a href={APP} className={primary}>Open web terminal</a>
+      <a href={PLAY} target="_blank" rel="noopener noreferrer" className={secondary}>Get the Android app</a>
     </div>
-    
-  );
-};
+  )
+}
 
-export default ProductsPage;
+export default function ProductsPage() {
+  return (
+    <div className="bg-background pt-12 text-foreground">
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-14 md:grid-cols-2">
+        <div>
+          <h1 className="text-4xl font-bold tracking-tight md:text-6xl">Learn the market before you pay it tuition.</h1>
+          <p className="my-6 max-w-xl text-lg text-muted-foreground">
+            OptionXi is a virtual trading platform for Indian stocks and options. Screen, practise and review in one place.
+          </p>
+          <Actions />
+        </div>
+        <div className="flex justify-center">
+          <Phone shot="Home_Screen" alt="OptionXi home screen with indices and practice trading" priority className="w-1/2 max-w-[260px]" />
+          <Phone shot="Stock_Alert" alt="Stock alerts listing day high and day low breakouts" priority className="-ml-6 mt-12 w-1/2 max-w-[260px]" />
+        </div>
+      </section>
+
+      <section aria-label="When you can practise" className="mx-auto max-w-6xl px-5 pb-10">
+        <ul className="grid gap-6 md:grid-cols-3 md:gap-2">
+          {sessions.map((s) => (
+            <li key={s.name}>
+              <div className={`mb-3 h-1.5 rounded-full ${s.bar}`} />
+              <p className="text-xl font-semibold tabular-nums">{s.time}</p>
+              <p className="text-sm text-muted-foreground">{s.name}. {s.note}.</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {stages.map((stage, i) => (
+        <section key={stage.title} className="border-t border-border">
+          <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 py-16 md:grid-cols-2">
+            <div className={i % 2 ? 'md:order-2' : ''}>
+              <h2 className="text-3xl font-bold tracking-tight">{stage.title}</h2>
+              <p className="mt-3 text-muted-foreground">{stage.body}</p>
+              <dl className="mt-8 divide-y divide-border">
+                {stage.items.map(([term, text]) => (
+                  <div key={term} className="py-4">
+                    <dt className="font-semibold">{term}</dt>
+                    <dd className="mt-1 text-sm text-muted-foreground">{text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <Phone shot={stage.shot} alt={stage.alt} className="mx-auto w-full max-w-[280px]" />
+          </div>
+        </section>
+      ))}
+
+      <section className="border-t border-border bg-muted/50">
+        <div className="mx-auto max-w-5xl px-5 py-16">
+          <h2 className="text-3xl font-bold tracking-tight">Start free, upgrade if you need more</h2>
+          <dl className="my-8 divide-y divide-border">
+            {plans.map(([name, price, text]) => (
+              <div key={name} className="grid gap-1 py-4 md:grid-cols-[6rem_10rem_1fr]">
+                <dt className="font-semibold">{name}</dt>
+                <dd className="tabular-nums">{price}</dd>
+                <dd className="text-muted-foreground">{text}</dd>
+              </div>
+            ))}
+          </dl>
+          <Actions />
+          <p className="mt-8 max-w-2xl text-sm text-muted-foreground">
+            OptionXi is for education only. All trading is virtual, nothing here is investment advice, and OptionXi is not affiliated with NSE or BSE. Read the <Link href="/terms-of-use" className="underline">terms of use</Link>.
+          </p>
+        </div>
+      </section>
+    </div>
+  )
+}
