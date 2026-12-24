@@ -103,10 +103,8 @@ const NOTIF_H = 104;    // notification card height (px)
 const NOTIF_GAP = 8;
 const INITIAL_SCENARIO = 1; // notification shown immediately on load (sentiment)
 
-// phase: 0 scanning · 1 filtering · 2 losers dimmed · 3 trending shown · 4 alert sent
-
 /* ------------------------------------------------------------------ */
-/*  Theme tokens                                                       */
+/*  Theme tokens — FIXED for contrast (light + dark)                   */
 /* ------------------------------------------------------------------ */
 
 function tokens(dark: boolean) {
@@ -114,7 +112,8 @@ function tokens(dark: boolean) {
     ? {
         section: "bg-[#070708] text-neutral-50",
         sub: "text-neutral-400",
-        subtle: "text-neutral-500",
+        // FIX: subtle neutral-500 -> neutral-400 (used on dark backgrounds)
+        subtle: "text-neutral-400",
         card: "bg-neutral-950",
         border: "border-white/10",
         divide: "divide-white/10",
@@ -122,8 +121,10 @@ function tokens(dark: boolean) {
         dot: "bg-neutral-700",
         checkDone: "border-white/50 text-white",
         checkRun: "border-white/25 text-white",
-        checkIdle: "border-white/10 text-neutral-500",
-        dashed: "border-white/10 text-neutral-700",
+        // FIX: checkIdle "border-white/10 text-neutral-500" -> "border-white/10 text-neutral-400"
+        checkIdle: "border-white/10 text-neutral-400",
+        // FIX: dashed "border-white/10 text-neutral-700" -> "border-white/10 text-neutral-400"
+        dashed: "border-white/10 text-neutral-400",
         pillFirst: "bg-white text-black border-white",
         pillFirstTone: "text-emerald-700",
         pillOther: "border-white/25 text-white",
@@ -145,7 +146,8 @@ function tokens(dark: boolean) {
         phoneTimeSub: "text-neutral-400",
         notifCard: "border-white/10 bg-white/[0.08]",
         notifKind: "text-neutral-300",
-        notifTime: "text-neutral-500",
+        // FIX: notifTime "text-neutral-500" -> "text-neutral-400"
+        notifTime: "text-neutral-400",
         notifHead: "text-white",
         notifBody: "text-neutral-400",
         homeBar: "bg-white/30",
@@ -155,8 +157,10 @@ function tokens(dark: boolean) {
       }
     : {
         section: "bg-slate-50 text-slate-900",
-        sub: "text-slate-500",
-        subtle: "text-slate-500",
+        // FIX: sub "text-slate-500" -> "text-slate-600"
+        sub: "text-slate-600",
+        // FIX: subtle "text-slate-500" -> "text-slate-600"
+        subtle: "text-slate-600",
         card: "bg-white",
         border: "border-slate-200",
         divide: "divide-slate-200",
@@ -164,17 +168,22 @@ function tokens(dark: boolean) {
         dot: "bg-slate-300",
         checkDone: "border-slate-900 text-slate-900",
         checkRun: "border-slate-400 text-slate-900",
-        checkIdle: "border-slate-200 text-slate-400",
-        dashed: "border-slate-200 text-slate-300",
+        // FIX: checkIdle "border-slate-200 text-slate-400" -> "border-slate-200 text-slate-600"
+        checkIdle: "border-slate-200 text-slate-600",
+        // FIX: dashed "border-slate-200 text-slate-300" -> "border-slate-200 text-slate-600"
+        dashed: "border-slate-200 text-slate-600",
         pillFirst: "bg-slate-900 text-white border-slate-900",
         pillFirstTone: "text-emerald-400",
         pillOther: "border-slate-300 text-slate-900",
         statusText: "text-slate-700",
         statusIcon: "text-slate-500",
         idleIcon: "text-slate-400",
-        up: "text-emerald-600",
-        down: "text-rose-600",
-        flat: "text-slate-500",
+        // FIX: up "text-emerald-600" -> "text-emerald-700"
+        up: "text-emerald-700",
+        // FIX: down "text-rose-600" -> "text-rose-700"
+        down: "text-rose-700",
+        // FIX: flat "text-slate-500" -> "text-slate-600"
+        flat: "text-slate-600",
         dotColor: "rgba(0,0,0,0.07)",
         glow: "rgba(16,185,129,0.10)",
         phoneBorder: "border-slate-900",
@@ -187,9 +196,11 @@ function tokens(dark: boolean) {
         phoneTimeSub: "text-slate-500",
         notifCard: "border-slate-200 bg-white/90",
         notifKind: "text-slate-600",
-        notifTime: "text-slate-400",
+        // FIX: notifTime "text-slate-400" -> "text-slate-600"
+        notifTime: "text-slate-600",
         notifHead: "text-slate-900",
-        notifBody: "text-slate-500",
+        // FIX: notifBody "text-slate-500" -> "text-slate-600"
+        notifBody: "text-slate-600",
         homeBar: "bg-slate-900/25",
         phoneShadow: "shadow-slate-900/25",
         heading: "text-slate-900",
@@ -220,7 +231,6 @@ export default function FeatureSection() {
 
   const tone = (x: Tone) => t[x];
 
-  // Run the animation only while the section is on screen
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
@@ -234,7 +244,6 @@ export default function FeatureSection() {
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // First time in view: one notification lands immediately
     if (!startedRef.current) {
       startedRef.current = true;
       setNotifs(reduce
@@ -243,7 +252,6 @@ export default function FeatureSection() {
       idRef.current = reduce ? 1 : 0;
     }
 
-    // Reduced motion: one finished state, no loop
     if (reduce) {
       setSIdx(0); setScan(-1); setPhase(4); setChecked(3);
       return;
@@ -253,7 +261,7 @@ export default function FeatureSection() {
     const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
     (async () => {
-      await wait(1400); // let the first notification breathe
+      await wait(1400);
       while (!cancelled) {
         const s = sRef.current;
         const sc = SCENARIOS[s];
@@ -261,27 +269,23 @@ export default function FeatureSection() {
         setSIdx(s); setScan(-1); setPhase(0); setChecked(0);
         await wait(600); if (cancelled) return;
 
-        // 1) track: cursor walks the watch list
         for (let i = 0; i < sc.rows.length; i++) {
           setScan(i);
           await wait(SCAN_MS); if (cancelled) return;
         }
         setScan(-1);
 
-        // 2) filter: checks resolve one by one
         setPhase(1);
         for (let k = 1; k <= sc.checks.length; k++) {
           await wait(CHECK_MS); if (cancelled) return;
           setChecked(k);
         }
 
-        // 3) losers fade, winners move into Trending
         await wait(450); if (cancelled) return;
         setPhase(2);
         await wait(450); if (cancelled) return;
         setPhase(3);
 
-        // 4) notify
         await wait(900); if (cancelled) return;
         setPhase(4);
         setNotifs((p) => [{ id: ++idRef.current, s }, ...p].slice(0, 4));
@@ -313,7 +317,6 @@ export default function FeatureSection() {
         }
       `}</style>
 
-      {/* dotted texture + soft glow */}
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none"
@@ -365,16 +368,19 @@ export default function FeatureSection() {
                             : phase >= 2 && r.pass
                             ? "border-emerald-500/30 bg-emerald-500/5"
                             : "border-transparent"
-                        } ${dim ? "opacity-25" : "opacity-100"}`}
+                        // FIX: replace opacity-25 fade with subtle text + line-through (see spans below)
+                        }`}
                       >
                         <span
                           className={`w-1.5 h-1.5 rounded-full shrink-0 transition-colors duration-200 ${
                             scanning ? "bg-emerald-500" : t.dot
                           }`}
                         />
-                        <span className="font-medium flex-1 truncate">{r.sym}</span>
-                        <span className={`${t.subtle} tabular-nums`}>{r.mid}</span>
-                        <span className={`tabular-nums w-16 text-right ${tone(r.tone)}`}>{r.right}</span>
+                        {/* FIX: dim -> line-through + subtle text instead of opacity-25 */}
+                        <span className={`font-medium flex-1 truncate ${dim ? "line-through" : ""}`}>{r.sym}</span>
+                        <span className={`${dim ? t.subtle : t.subtle} tabular-nums`}>{r.mid}</span>
+                        {/* FIX: right-hand value uses subtle tone when dimmed */}
+                        <span className={`tabular-nums w-16 text-right ${dim ? t.subtle : tone(r.tone)}`}>{r.right}</span>
                       </li>
                     );
                   })}
@@ -494,7 +500,6 @@ export default function FeatureSection() {
               className={`relative w-[280px] sm:w-[300px] aspect-[9/19.5] rounded-[2.8rem] border-[10px] ${t.phoneBorder} ${t.phoneScreen} shadow-2xl ${t.phoneShadow} overflow-hidden transition-colors duration-300`}
               aria-label="Phone showing OptionXi alerts arriving"
             >
-              {/* lock-screen wallpaper — adapts to theme */}
               <div
                 aria-hidden
                 className="absolute inset-0"
@@ -526,7 +531,8 @@ export default function FeatureSection() {
                           height: NOTIF_H,
                           transform: `translateY(${age * (NOTIF_H + NOTIF_GAP)}px) scale(${1 - age * 0.04})`,
                           transformOrigin: "top center",
-                          opacity: age === 0 ? 1 : age === 1 ? 0.75 : age === 2 ? 0.45 : 0,
+                          // FIX: opacity fade washes out text — use solid opacity for the top 2, hide beyond
+                          opacity: age === 0 ? 1 : age === 1 ? 1 : age === 2 ? 0.9 : 0,
                           zIndex: 10 - age,
                           transition: "transform .55s cubic-bezier(.2,.8,.2,1), opacity .55s ease",
                         }}

@@ -216,9 +216,12 @@ const Footer = () => {
 
         {/* Bottom bar */}
         <div className="flex flex-col-reverse md:flex-row items-center justify-between gap-4 py-6 border-t border-slate-200 dark:border-slate-800">
-          <div className="text-[12px] text-slate-400 dark:text-slate-500 text-center md:text-left">
+          <div className="text-[12px] text-slate-500 dark:text-slate-400 text-center md:text-left">
             © OptionXi. All rights reserved. Made for traders in India. Questions or feedback?{' '}
-            <a className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors" href="mailto:support@optionxi.com">
+            <a
+              className="font-medium text-slate-700 dark:text-slate-200 underline underline-offset-2 hover:text-slate-900 dark:hover:text-white transition-colors"
+              href="mailto:support@optionxi.com"
+            >
               support@optionxi.com
             </a>
           </div>

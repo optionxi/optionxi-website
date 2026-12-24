@@ -333,7 +333,9 @@ export default function HeroFeature() {
         chip: "bg-white/10 text-neutral-300",
       }
     : {
-        bg: "bg-slate-50", text: "text-slate-900", sub: "text-slate-500",
+        bg: "bg-slate-50", text: "text-slate-900",
+        // FIX: sub: "text-slate-500" -> "text-slate-600" (light branch only)
+        sub: "text-slate-600",
         row: "border-slate-200", rowActive: "bg-slate-100 border-slate-400",
         card: "bg-white", sheet: "bg-white", nav: "border-slate-200 bg-white",
         chip: "bg-slate-100 text-slate-600",
@@ -361,8 +363,9 @@ export default function HeroFeature() {
   const sideBtn = (side: Side) => {
     const chosen = tr.side === side;
     const pressed = press === "side" && chosen;
+    // FIX: "bg-rose-600" -> "bg-rose-700"
     return `flex-1 rounded-xl py-2.5 text-[12px] font-semibold text-white text-center transition-all duration-150 ${
-      side === "buy" ? "bg-emerald-700" : "bg-rose-600"
+      side === "buy" ? "bg-emerald-700" : "bg-rose-700"
     } ${pressed ? "scale-95 ring-2 ring-white/70" : ""} ${press === "side" && !chosen ? "opacity-40" : ""}`;
   };
 
@@ -430,10 +433,11 @@ export default function HeroFeature() {
                     <ChevronRight size={16} className="transition-transform group-hover:translate-x-0.5" />
                   </a>
 
+                  {/* FIX: border-emerald-600 -> border-emerald-700 */}
                   <WhatsAppButton
                     wa={wa}
                     label="Start free on WhatsApp"
-                    className="w-full sm:w-auto rounded-xl border border-emerald-600 px-6 py-3.5"
+                    className="w-full sm:w-auto rounded-xl border border-emerald-700 px-6 py-3.5"
                   />
                 </div>
               )}
@@ -478,10 +482,6 @@ export default function HeroFeature() {
 
           {/* ---------------- Right: phone mockups ---------------- */}
           <div className="relative flex justify-center lg:justify-end" aria-hidden="true">
-            {/* Both phones are anchored bottom-0 so their bottoms line up.
-                On sm–lg (tablet), we shrink the composition box and pull the
-                back phone left so the pair stays visually centered instead of
-                drifting right when the grid collapses to one column. */}
             <div className="relative w-64 sm:w-[420px] lg:w-[560px] h-[556px]">
 
               {/* ===== Back phone (angled): notifications ===== */}
@@ -736,9 +736,10 @@ export default function HeroFeature() {
                           <span className={`font-semibold ${up}`}>₹0</span>
                         </div>
 
+                        {/* FIX: "bg-rose-600" -> "bg-rose-700" */}
                         <div
                           className={`mt-3 w-full rounded-xl py-2.5 text-center text-[12px] font-semibold text-white transition-transform duration-150 ${
-                            tr.side === "buy" ? "bg-emerald-700" : "bg-rose-600"
+                            tr.side === "buy" ? "bg-emerald-700" : "bg-rose-700"
                           } ${press === "confirm" ? "scale-95" : ""}`}
                         >
                           Confirm {tr.side}

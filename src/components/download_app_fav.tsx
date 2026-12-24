@@ -93,6 +93,15 @@ export default function DownloadAppFab() {
       )}
 
       <div className="oxi-row">
+        <button
+          type="button"
+          className="oxi-close"
+          onClick={dismiss}
+          aria-label="Hide download button"
+        >
+          ×
+        </button>
+
         {isMobile ? (
           <a
             href={PLAY_STORE_URL}
@@ -115,9 +124,6 @@ export default function DownloadAppFab() {
             {pill}
           </button>
         )}
-        <button type="button" className="oxi-close" onClick={dismiss} aria-label="Hide download button">
-          ×
-        </button>
       </div>
 
       <style>{`
@@ -137,7 +143,12 @@ export default function DownloadAppFab() {
           from { opacity: 0; transform: translateY(16px); }
           to   { opacity: 1; transform: none; }
         }
-        .oxi-row { position: relative; display: flex; align-items: center; }
+        .oxi-row {
+          position: relative;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
         .oxi-pill {
           display: inline-flex;
           align-items: center;
@@ -167,23 +178,25 @@ export default function DownloadAppFab() {
         .oxi-text strong { font-size: 15px; font-weight: 600; }
 
         .oxi-close {
-          position: absolute;
-          top: -8px;
-          left: -8px;
-          width: 22px;
-          height: 22px;
+          display: grid;
+          place-items: center;
+          width: 28px;
+          height: 28px;
+          padding: 0;
           border: 0;
           border-radius: 50%;
           background: #fff;
           color: #374151;
-          font-size: 14px;
+          font-size: 16px;
           line-height: 1;
           cursor: pointer;
           box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
           opacity: 0;
           transition: opacity 0.15s ease;
         }
-        .oxi-row:hover .oxi-close, .oxi-close:focus-visible { opacity: 1; }
+        .oxi-row:hover .oxi-close,
+        .oxi-close:focus-visible { opacity: 1; }
+        .oxi-close:focus-visible { outline: 3px solid #86efac; outline-offset: 2px; }
 
         .oxi-card {
           width: 224px;
@@ -210,10 +223,16 @@ export default function DownloadAppFab() {
         /* Mobile: compact, above the bottom edge, close button always visible */
         @media (max-width: 767px) {
           .oxi-root { right: 12px; bottom: 16px; }
+          .oxi-row { gap: 10px; }
           .oxi-pill { padding: 6px 14px 6px 8px; }
           .oxi-icon { width: 32px; height: 32px; }
           .oxi-text strong { font-size: 14px; }
-          .oxi-close { opacity: 1; }
+          .oxi-close {
+            opacity: 1;
+            width: 32px;
+            height: 32px;
+            font-size: 18px;
+          }
         }
         @media (prefers-reduced-motion: reduce) {
           .oxi-root, .oxi-card { animation: none; }

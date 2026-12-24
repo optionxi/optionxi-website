@@ -47,7 +47,8 @@ export default function HowItWorksSection() {
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-2xl mb-16">
-          <span className="text-emerald-600 dark:text-emerald-400 text-sm font-semibold uppercase tracking-wide">
+          {/* FIX: text-emerald-600 -> text-emerald-700 (light only; dark already emerald-400) */}
+          <span className="text-emerald-700 dark:text-emerald-400 text-sm font-semibold uppercase tracking-wide">
             The process
           </span>
           <h2 className="text-3xl md:text-4xl font-bold mt-2 tracking-tight text-slate-900 dark:text-white">
@@ -56,7 +57,6 @@ export default function HowItWorksSection() {
         </div>
 
         <div className="relative grid md:grid-cols-3 gap-8 md:gap-6">
-          {/* connecting line across the row, desktop only */}
           <div
             className="hidden md:block absolute top-6 left-0 right-0 h-px bg-gradient-to-r from-emerald-500/0 via-emerald-500/30 to-emerald-500/0"
             aria-hidden="true"
@@ -68,13 +68,14 @@ export default function HowItWorksSection() {
               className="group relative rounded-2xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-500/10 hover:border-emerald-500/40"
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-600 text-white font-mono font-bold text-sm shrink-0 shadow-sm shadow-emerald-600/30">
+                {/* FIX: bg-emerald-600 -> bg-emerald-700 */}
+                <div className="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-700 text-white font-mono font-bold text-sm shrink-0 shadow-sm shadow-emerald-600/30">
                   {s.n}
                 </div>
                 {i < STEPS.length - 1 && (
                   <ArrowRight
                     size={16}
-                    className="hidden md:block text-emerald-600/40 dark:text-emerald-400/40 ml-auto group-hover:translate-x-1 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-all duration-300"
+                    className="hidden md:block text-emerald-600/40 dark:text-emerald-400/40 ml-auto group-hover:translate-x-1 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-all duration-300"
                   />
                 )}
               </div>
@@ -99,9 +100,6 @@ export default function HowItWorksSection() {
 
 /* ---------------------------------------------------------------------- */
 /* 1. Scan stocks — a highlight bar sweeps down three watchlist rows      */
-/*    Fix: rows are a fixed height with NO gap between them (padding      */
-/*    instead of space-y), so the sweep's 1/3-height math lines up        */
-/*    exactly instead of drifting off-row after the first step.          */
 /* ---------------------------------------------------------------------- */
 
 function ScanStocksVisual() {
@@ -115,7 +113,8 @@ function ScanStocksVisual() {
 
   return (
     <div className="font-mono text-[10px]">
-      <div className="flex justify-between px-1.5 pb-1 mb-1 border-b border-slate-200 dark:border-neutral-800 text-slate-400 dark:text-slate-500">
+      {/* FIX: text-slate-400 dark:text-slate-500 -> text-slate-600 dark:text-slate-400 */}
+      <div className="flex justify-between px-1.5 pb-1 mb-1 border-b border-slate-200 dark:border-neutral-800 text-slate-600 dark:text-slate-400">
         <span>SYMBOL</span>
         <span>LTP</span>
         <span>CHG</span>
@@ -123,21 +122,21 @@ function ScanStocksVisual() {
 
       <div className="relative" style={{ height: ROW_H * rows.length }}>
         {rows.map((r, i) => (
+          // FIX: text-slate-500 dark:text-slate-400 -> text-slate-600 dark:text-slate-400
           <div
             key={r.symbol}
-            className="absolute inset-x-0 flex items-center justify-between px-1.5 text-slate-500 dark:text-slate-400"
+            className="absolute inset-x-0 flex items-center justify-between px-1.5 text-slate-600 dark:text-slate-400"
             style={{ top: i * ROW_H, height: ROW_H }}
           >
             <span>{r.symbol}</span>
             <span className="text-slate-700 dark:text-slate-300">{r.ltp}</span>
-            <span className={r.chg.startsWith("-") ? "text-red-500" : "text-emerald-500"}>
+            {/* FIX: text-red-500 / text-emerald-500 -> text-red-700 dark:text-red-400 / text-emerald-700 dark:text-emerald-400 */}
+            <span className={r.chg.startsWith("-") ? "text-red-700 dark:text-red-400" : "text-emerald-700 dark:text-emerald-400"}>
               {r.chg}
             </span>
           </div>
         ))}
 
-        {/* sweeping highlight — same fixed ROW_H, so translateY steps
-            (0, ROW_H, 2*ROW_H) land exactly on each row every time */}
         <div
           className="absolute inset-x-0 rounded bg-emerald-500/15 border border-emerald-500/30"
           style={{
@@ -162,8 +161,6 @@ function ScanStocksVisual() {
 /* ---------------------------------------------------------------------- */
 /* 2. Set alerts or backtest — toggles between an alert card and a        */
 /*    backtest result card on a loop, so both paths get equal billing    */
-/*    Fix: removed the hard inner border on the alert/backtest cards so   */
-/*    the outer container border reads cleanly around the NIFTY breakout. */
 /* ---------------------------------------------------------------------- */
 
 function AlertsBacktestVisual() {
@@ -181,7 +178,8 @@ function AlertsBacktestVisual() {
           <p className="truncate text-[10px] font-semibold text-slate-700 dark:text-slate-300">
             NIFTY 24,700 CE breakout
           </p>
-          <p className="truncate text-[9px] text-slate-400 dark:text-slate-500">
+          {/* FIX: text-slate-400 dark:text-slate-500 -> text-slate-600 dark:text-slate-400 */}
+          <p className="truncate text-[9px] text-slate-600 dark:text-slate-400">
             Alert triggered · IV spike +18%
           </p>
         </div>
@@ -210,7 +208,8 @@ function AlertsBacktestVisual() {
           <p className="truncate text-[10px] font-semibold text-slate-700 dark:text-slate-300">
             30-day backtest
           </p>
-          <p className="truncate text-[9px] text-slate-400 dark:text-slate-500">
+          {/* FIX: text-slate-400 dark:text-slate-500 -> text-slate-600 dark:text-slate-400 */}
+          <p className="truncate text-[9px] text-slate-600 dark:text-slate-400">
             Win rate 64% · Avg R 1.8
           </p>
         </div>
@@ -241,12 +240,14 @@ function LiveConfidenceVisual() {
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
         </span>
-        <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400">
+        {/* FIX: text-slate-500 dark:text-slate-400 -> text-slate-600 dark:text-slate-400 */}
+        <span className="font-mono text-[10px] text-slate-600 dark:text-slate-400">
           PAPER · LIVE
         </span>
       </div>
 
-      <span className="relative grid font-mono text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+      {/* FIX: text-emerald-600 dark:text-emerald-400 -> text-emerald-700 dark:text-emerald-400 */}
+      <span className="relative grid font-mono text-sm font-semibold text-emerald-700 dark:text-emerald-400">
         {values.map((v, i) => (
           <span
             key={v}
