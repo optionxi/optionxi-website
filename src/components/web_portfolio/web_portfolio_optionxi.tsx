@@ -450,7 +450,7 @@ export default function PortfolioSection() {
                 {WEEKDAY_HEADERS.map((wd) => (
                   <div
                     key={wd}
-                    className="pb-1 text-center text-[9px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 sm:text-[10px]"
+                    className="pb-1 text-center text-[9px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 sm:text-[10px]"
                   >
                     {wd}
                   </div>
@@ -500,23 +500,23 @@ export default function PortfolioSection() {
                           }
                           className={`relative flex aspect-square flex-col items-center justify-center gap-0.5 rounded-md text-[9px] font-semibold transition-transform sm:rounded-lg sm:text-[11px] ${
                             isHoliday
-                              ? "bg-zinc-100 text-zinc-400 dark:bg-zinc-800/40 dark:text-zinc-600"
+                              ? "bg-zinc-100 text-zinc-600 dark:bg-zinc-800/40 dark:text-zinc-400"
                               : pct === null
-                              ? "bg-zinc-300 text-white dark:bg-zinc-700"
+                              ? "bg-zinc-300 text-zinc-900 dark:bg-zinc-700 dark:text-white"
                               : win
-                              ? "bg-emerald-500/90 text-white"
-                              : "bg-red-500/85 text-white"
+                              ? "bg-emerald-700 text-white"
+                              : "bg-red-600 text-white"
                           } ${
                             clickable
                               ? "cursor-pointer hover:scale-105"
-                              : "cursor-default opacity-70"
+                              : "cursor-default"
                           } ${
                             isSelected
                               ? "ring-2 ring-offset-1 ring-zinc-900 dark:ring-white dark:ring-offset-zinc-900 sm:ring-offset-2"
                               : ""
                           } ${isFresh ? "opxi-enter-day" : ""}`}
                         >
-                          <span className="text-[8px] font-normal opacity-70 sm:text-[10px]">
+                          <span className="text-[8px] font-normal sm:text-[10px]">
                             {cell.dayOfMonth}
                           </span>
                           <span>
@@ -536,10 +536,10 @@ export default function PortfolioSection() {
 
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[10px] text-zinc-500 dark:text-zinc-400 sm:mt-4 sm:gap-x-4 sm:gap-y-2 sm:text-xs">
                 <span className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded bg-emerald-500 sm:h-3 sm:w-3" /> 60%+ moved up
+                  <span className="h-2.5 w-2.5 rounded bg-emerald-700 sm:h-3 sm:w-3" /> 60%+ moved up
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded bg-red-500/85 sm:h-3 sm:w-3" /> More moved down
+                  <span className="h-2.5 w-2.5 rounded bg-red-600 sm:h-3 sm:w-3" /> More moved down
                 </span>
                 <span className="flex items-center gap-1.5">
                   <span className="h-2.5 w-2.5 rounded bg-zinc-100 dark:bg-zinc-800/40 sm:h-3 sm:w-3" /> Weekend / holiday
@@ -568,7 +568,7 @@ export default function PortfolioSection() {
               ))}
             </div>
 
-            <p className="mt-3 text-center text-[10px] leading-relaxed text-zinc-400 dark:text-zinc-500 sm:mt-4 sm:text-[11px]">
+            <p className="mt-3 text-center text-[10px] leading-relaxed text-zinc-500 dark:text-zinc-400 sm:mt-4 sm:text-[11px]">
               Past results don&apos;t guarantee future outcomes. OptionXi is an
               educational tool — not investment advice. Always do your own
               research before taking any trade.
@@ -610,7 +610,7 @@ export default function PortfolioSection() {
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
                 </span>
                 <span className="font-medium">optionxi.com/live</span>
-                <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">
                   Live
                 </span>
               </div>
@@ -619,7 +619,7 @@ export default function PortfolioSection() {
             {!autoPlaying && (
               <button
                 onClick={resumeAutoplay}
-                className="ml-2 mt-4 inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 hover:underline dark:text-emerald-400 sm:ml-3 sm:mt-6 sm:text-xs"
+                className="ml-2 mt-4 inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 hover:underline dark:text-emerald-400 sm:ml-3 sm:mt-6 sm:text-xs"
               >
                 ▶ Resume auto-play
               </button>
@@ -720,8 +720,8 @@ export default function PortfolioSection() {
                           <span
                             className={`text-xs font-semibold tabular-nums sm:text-sm ${
                               p.pnl_pcnt >= 0
-                                ? "text-emerald-600 dark:text-emerald-400"
-                                : "text-red-500 dark:text-red-400"
+                                ? "text-emerald-700 dark:text-emerald-400"
+                                : "text-red-700 dark:text-red-400"
                             }`}
                           >
                             {p.pnl_pcnt >= 0 ? "+" : ""}
@@ -730,7 +730,7 @@ export default function PortfolioSection() {
 
                           {p.status === "pending" ? (
                             <span
-                              className="flex h-6 shrink-0 items-center gap-1 rounded-full bg-amber-500/15 px-2 text-[9px] font-semibold uppercase tracking-wide text-amber-600 dark:text-amber-400 sm:h-7 sm:px-2.5 sm:text-[10px]"
+                              className="flex h-6 shrink-0 items-center gap-1 rounded-full bg-amber-500/15 px-2 text-[9px] font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-400 sm:h-7 sm:px-2.5 sm:text-[10px]"
                               title="Live — result not in yet"
                             >
                               <Clock size={11} className="animate-pulse" />
@@ -740,8 +740,8 @@ export default function PortfolioSection() {
                             <span
                               className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full sm:h-7 sm:w-7 ${
                                 p.status === "win"
-                                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
-                                  : "bg-red-500/15 text-red-500 dark:text-red-400"
+                                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
+                                  : "bg-red-500/15 text-red-700 dark:text-red-400"
                               }`}
                               title={
                                 p.status === "win"
@@ -805,7 +805,7 @@ export default function PortfolioSection() {
               </div>
               <button
                 onClick={() => setShowSubscribeDialog(false)}
-                className="rounded-full p-1 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-600 dark:hover:bg-zinc-800"
+                className="rounded-full p-1 text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-600 dark:text-zinc-400 dark:hover:bg-zinc-800"
                 aria-label="Close"
               >
                 <X size={16} />

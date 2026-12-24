@@ -424,11 +424,10 @@ export default function Navbar() {
       {/* Mobile navigation */}
       <div
         id="mobile-menu"
-        aria-hidden={!isOpen}
         className={`overflow-hidden border-t border-border bg-background transition-all duration-300 ease-in-out lg:hidden ${
           isOpen
-            ? 'max-h-[calc(100dvh-4rem)] opacity-100'
-            : 'pointer-events-none max-h-0 border-transparent opacity-0'
+            ? 'visible max-h-[calc(100dvh-4rem)] opacity-100'
+            : 'invisible pointer-events-none max-h-0 border-transparent opacity-0'
         }`}
       >
         <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain px-4 pb-6 pt-3 sm:px-6">
@@ -466,8 +465,8 @@ export default function Navbar() {
                 <div
                   className={`grid transition-all duration-200 ${
                     isExpanded
-                      ? 'grid-rows-[1fr] pb-3 opacity-100'
-                      : 'grid-rows-[0fr] opacity-0'
+                      ? 'visible grid-rows-[1fr] pb-3 opacity-100'
+                      : 'invisible grid-rows-[0fr] opacity-0'
                   }`}
                 >
                   <div className="overflow-hidden">
@@ -479,7 +478,6 @@ export default function Navbar() {
                           <Link
                             key={item.name}
                             href={item.href}
-                            tabIndex={isExpanded ? 0 : -1}
                             onClick={() => setIsOpen(false)}
                             className={`flex items-center gap-3 rounded-xl px-3 py-3 transition-colors hover:bg-muted ${
                               isActive(item.href)

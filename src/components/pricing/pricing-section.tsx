@@ -159,8 +159,10 @@ export default function PricingSection() {
               Monthly
             </span>
             <button
+              type="button"
               role="switch"
               aria-checked={isAnnual}
+              aria-label="Annual billing"
               onClick={() => setIsAnnual((v) => !v)}
               className={`relative h-6 w-11 rounded-full transition-colors ${
                 isAnnual ? "bg-emerald-600" : "bg-slate-300 dark:bg-neutral-700"

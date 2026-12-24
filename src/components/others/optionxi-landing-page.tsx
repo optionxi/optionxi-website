@@ -10,7 +10,6 @@ import {
   MessageCircle,
   ChevronLeft
 } from "lucide-react";
-import IndicesTicker from "@/components/tickers/indices-ticker";
 import StockPicksSection from "@/components/web_portfolio/web_portfolio_optionxi";
 import FeatureSection from "@/components/feature-section/feature_section";
 import HeroFeature from "@/components/hero-section/hero_section";
@@ -20,7 +19,6 @@ import AlgoBuilder from "@/components/feature-list/ft-algo-builder";
 import StrategyBuilder from "@/components/feature-list/ft-statergy-builder";
 import HowItWorksSection from "@/components/how-it-works/how-it-works-section";
 import PricingSection from "@/components/pricing/pricing-section";
-import FinalCta from "@/components/feature-list/final-cta-section";
 
 /* ------------------------------------------------------------------ */
 /*  Data pulled from the live Play Store listing + subscription CSV    */
@@ -195,8 +193,8 @@ function ReviewCard({ r, t }: { r: (typeof REVIEWS)[number]; t: any }) {
       <div className="flex items-center gap-3 mb-4">
         {r.avatar ? (
          <img
-            src={r.avatar}
-            alt={r.name}
+            src={r.avatar.replace(/=mo$/, "") + "=s80"}
+            alt="" width={40} height={40} loading="lazy" decoding="async"
             referrerPolicy="no-referrer"
             className="w-10 h-10 rounded-full shrink-0 object-cover"
             onError={(e) => {
@@ -302,7 +300,9 @@ export default function OptionXiLanding() {
       <HeroFeature/>
       
        {/* ---------------- Features (pinned, crossfading stage) ---------------- */}
-      <FeatureSection/>
+      <div className="[content-visibility:auto] [contain-intrinsic-size:auto_900px]">
+        <FeatureSection />
+      </div>
 
       {/* ---------------- Stock Picks Portfolio ---------------- */}
       <StockPicksSection/>

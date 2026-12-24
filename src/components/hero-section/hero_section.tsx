@@ -111,7 +111,7 @@ function pageTokens(dark: boolean) {
         section: "bg-slate-50 text-slate-900",
         border: "border-slate-200",
         bgAlt: "bg-slate-100",
-        sub: "text-slate-500",
+        sub: "text-slate-600",
         text: "text-slate-900",
         navHover: "hover:bg-slate-100",
       };
@@ -208,6 +208,8 @@ export default function HeroFeature() {
   useEffect(() => setMounted(true), []);
   const dark = mounted && resolvedTheme === "dark";
   const t = pageTokens(dark);
+  const up = dark ? "text-emerald-400" : "text-emerald-700";
+  const down = dark ? "text-rose-400" : "text-rose-700";
   const wa = useWhatsAppSignup("landing-hero");   // ← here
 
 
@@ -342,14 +344,14 @@ export default function HeroFeature() {
     ? {
         wallpaper: "radial-gradient(120% 60% at 50% 0%, rgba(16,185,129,0.18), transparent 60%), #0a0a0b",
         screen: "text-white", status: "text-neutral-300", time: "text-white", timeSub: "text-neutral-400",
-        card: "border-white/10 bg-white/[0.08]", kind: "text-neutral-300", ago: "text-neutral-500",
+        card: "border-white/10 bg-white/[0.08]", kind: "text-neutral-300", ago: "text-neutral-400",
         head: "text-white", body: "text-neutral-400", homeBar: "bg-white/30",
       }
     : {
         wallpaper: "radial-gradient(120% 60% at 50% 0%, rgba(16,185,129,0.16), transparent 60%), #f1f5f9",
         screen: "text-slate-900", status: "text-slate-600", time: "text-slate-900", timeSub: "text-slate-500",
-        card: "border-slate-200 bg-white/90", kind: "text-slate-600", ago: "text-slate-400",
-        head: "text-slate-900", body: "text-slate-500", homeBar: "bg-slate-900/25",
+        card: "border-slate-200 bg-white/90", kind: "text-slate-600", ago: "text-slate-600",
+        head: "text-slate-900", body: "text-slate-600", homeBar: "bg-slate-900/25",
       };
 
   const tr = TRADES[sIdx];
@@ -360,7 +362,7 @@ export default function HeroFeature() {
     const chosen = tr.side === side;
     const pressed = press === "side" && chosen;
     return `flex-1 rounded-xl py-2.5 text-[12px] font-semibold text-white text-center transition-all duration-150 ${
-      side === "buy" ? "bg-emerald-500" : "bg-rose-500"
+      side === "buy" ? "bg-emerald-700" : "bg-rose-600"
     } ${pressed ? "scale-95 ring-2 ring-white/70" : ""} ${press === "side" && !chosen ? "opacity-40" : ""}`;
   };
 
@@ -440,7 +442,7 @@ export default function HeroFeature() {
                 <p className="text-red-500 text-xs" role="alert">{wa.error}</p>
               )}
 
-              <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600">
+              <p className={`inline-flex items-center gap-1.5 text-sm font-semibold ${up}`}>
                 <Check size={15} /> 7 Days Free WhatsApp Notifications, then ₹800/month
               </p>
               <p className={`text-xs ${t.sub} max-w-md`}>
@@ -518,7 +520,7 @@ export default function HeroFeature() {
                             height: NOTIF_H,
                             transform: `translateY(${age * (NOTIF_H + NOTIF_GAP)}px) scale(${1 - age * 0.04})`,
                             transformOrigin: "top center",
-                            opacity: age === 0 ? 1 : age === 1 ? 0.75 : age === 2 ? 0.45 : 0,
+                            opacity: age < 3 ? 1 : 0,
                             zIndex: 10 - age,
                             transition: "transform .55s cubic-bezier(.2,.8,.2,1), opacity .55s ease",
                           }}
@@ -558,7 +560,7 @@ export default function HeroFeature() {
                   >
                     <div className="flex items-center justify-between">
                       <p className="text-[15px] font-bold">Watchlist</p>
-                      <span className="rounded-full bg-emerald-500/15 text-emerald-500 text-[9px] font-semibold px-2 py-0.5">
+                      <span className={`rounded-full bg-emerald-500/15 ${up} text-[9px] font-semibold px-2 py-0.5`}>
                         Virtual mode
                       </span>
                     </div>
@@ -583,7 +585,7 @@ export default function HeroFeature() {
                           </div>
                           <div className="text-right">
                             <p className="text-[12px] font-medium tabular-nums leading-tight">{r.price}</p>
-                            <p className={`text-[10px] tabular-nums ${r.up ? "text-emerald-500" : "text-rose-500"}`}>{r.chg}</p>
+                            <p className={`text-[10px] tabular-nums ${r.up ? up : down}`}>{r.chg}</p>
                           </div>
                         </li>
                       ))}
@@ -619,7 +621,7 @@ export default function HeroFeature() {
 
                     <div className="mt-3">
                       <p className="text-2xl font-bold tabular-nums leading-tight">₹{tr.price}</p>
-                      <p className="text-[11px] font-medium text-emerald-500 tabular-nums">▲ {tr.chg} today</p>
+                      <p className={`text-[11px] font-medium ${up} tabular-nums`}>▲ {tr.chg} today</p>
                     </div>
 
                     <div className="mt-3 h-[84px]">
@@ -656,7 +658,7 @@ export default function HeroFeature() {
                         <span
                           key={r}
                           className={`rounded-md px-2 py-0.5 text-[9px] font-semibold ${
-                            i === 0 ? "bg-emerald-500/15 text-emerald-500" : P.chip
+                            i === 0 ? `bg-emerald-500/15 ${up}` : P.chip
                           }`}
                         >
                           {r}
@@ -687,7 +689,7 @@ export default function HeroFeature() {
                       { i: GraduationCap, l: "Learn", on: false },
                       { i: Trophy, l: "Rank", on: false },
                     ].map(({ i: Icon, l, on }) => (
-                      <div key={l} className={`flex flex-col items-center gap-0.5 ${on ? "text-emerald-500" : P.sub}`}>
+                      <div key={l} className={`flex flex-col items-center gap-0.5 ${on ? up : P.sub}`}>
                         <Icon size={15} />
                         <span className="text-[8px] font-medium">{l}</span>
                       </div>
@@ -731,12 +733,12 @@ export default function HeroFeature() {
                         </div>
                         <div className="mt-1 flex justify-between text-[11px]">
                           <span className={P.sub}>Real money at risk</span>
-                          <span className="font-semibold text-emerald-500">₹0</span>
+                          <span className={`font-semibold ${up}`}>₹0</span>
                         </div>
 
                         <div
                           className={`mt-3 w-full rounded-xl py-2.5 text-center text-[12px] font-semibold text-white transition-transform duration-150 ${
-                            tr.side === "buy" ? "bg-emerald-500" : "bg-rose-500"
+                            tr.side === "buy" ? "bg-emerald-700" : "bg-rose-600"
                           } ${press === "confirm" ? "scale-95" : ""}`}
                         >
                           Confirm {tr.side}
@@ -754,7 +756,7 @@ export default function HeroFeature() {
 
                         <div className={`mt-3 w-full flex justify-between rounded-xl border ${P.row} ${P.card} px-3 py-2 text-[11px]`}>
                           <span className={P.sub}>{tr.side === "buy" ? "Cash left" : "Realised P&L"}</span>
-                          <span className={`font-semibold tabular-nums ${tr.side === "sell" ? "text-emerald-500" : ""}`}>
+                          <span className={`font-semibold tabular-nums ${tr.side === "sell" ? up : ""}`}>
                             {tr.side === "buy" ? `₹${inr(1000000 - tr.priceNum * tr.qty)}` : tr.pnl}
                           </span>
                         </div>
