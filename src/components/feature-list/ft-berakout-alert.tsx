@@ -20,7 +20,7 @@ export default function BreakoutAlerts() {
       <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 px-6 md:grid-cols-2 md:items-center md:gap-12">
         {/* Copy */}
         <div>
-          <p className="text-xs font-medium uppercase tracking-widest text-amber-600 dark:text-amber-400">
+          <p className="text-xs font-medium uppercase tracking-widest text-amber-700 dark:text-amber-400">
             Breakout alerts
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[28px]">
@@ -35,10 +35,10 @@ export default function BreakoutAlerts() {
         {/* Visual */}
         <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
           <div className="mb-2 flex items-center justify-between text-xs">
-            <span className="font-medium text-slate-500 dark:text-slate-400">
+            <span className="font-medium text-slate-600 dark:text-slate-300">
               RELIANCE · ₹1,840
             </span>
-            <span className="text-slate-400 dark:text-slate-600">1 alert</span>
+            <span className="text-slate-600 dark:text-slate-400">1 alert</span>
           </div>
 
           <svg viewBox="0 0 300 110" className="h-24 w-full overflow-visible">
@@ -115,7 +115,7 @@ export default function BreakoutAlerts() {
               <p className="truncate text-[11px] font-semibold text-slate-900 dark:text-white">
                 Breakout — RELIANCE
               </p>
-              <p className="truncate text-[10px] text-slate-500 dark:text-slate-400">
+              <p className="truncate text-[10px] text-slate-600 dark:text-slate-300">
                 Crossed ₹1,850 resistance
               </p>
             </div>

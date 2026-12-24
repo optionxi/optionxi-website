@@ -12,7 +12,7 @@ export default function AlgoBuilder() {
       <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 px-6 md:grid-cols-2 md:items-center md:gap-12">
         {/* Copy */}
         <div>
-          <p className="text-xs font-medium uppercase tracking-widest text-amber-600 dark:text-amber-400">
+          <p className="text-xs font-medium uppercase tracking-widest text-amber-700 dark:text-amber-400">
             Algo builder
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[28px]">
@@ -58,7 +58,7 @@ function Node({
 }) {
   const tones = {
     sky: "bg-sky-50 text-sky-600 dark:bg-sky-500/10 dark:text-sky-400",
-    amber: "bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400",
+    amber: "bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400",
     emerald: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400",
   } as const;
 
@@ -71,7 +71,7 @@ function Node({
         )}
       </div>
       <div>
-        <p className="text-[10px] font-medium uppercase tracking-wide text-slate-400 dark:text-slate-600">
+        <p className="text-[10px] font-medium uppercase tracking-wide text-slate-600 dark:text-slate-400">
           {eyebrow}
         </p>
         <p className="text-[13px] font-medium text-slate-900 dark:text-white">{title}</p>
@@ -82,7 +82,7 @@ function Node({
 
 function IndexTag({ label }: { label: string }) {
   return (
-    <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-medium text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+    <span className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-medium text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
       {label}
     </span>
   );

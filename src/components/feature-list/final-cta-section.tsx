@@ -47,6 +47,12 @@ export default function FinalCta({
   const isMobile =
     typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
+  // Contrast-safe colours for this section, in both themes
+  const subText = dark ? "text-slate-300" : "text-slate-700";
+  const accentText = dark ? "text-emerald-400" : "text-emerald-700";
+  const errorText = dark ? "text-red-400" : "text-red-700";
+  const linkHover = dark ? "hover:text-emerald-400" : "hover:text-emerald-700";
+
   const handleGoogle = () => {
     if (onGoogleSignIn) return onGoogleSignIn();
     window.open("https://app.optionxi.com/login?provider=google", "_blank", "noreferrer");
@@ -127,9 +133,9 @@ export default function FinalCta({
               className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl mx-auto md:mx-0 mb-4 shadow-lg"
             />
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-extrabold tracking-tight mb-3 sm:mb-4">
-              Start trading smarter, <span className="text-emerald-600">today</span>
+              Start trading smarter, <span className={accentText}>today</span>
             </h2>
-            <p className={`${t.sub} text-base sm:text-lg max-w-xl mx-auto md:mx-0 mb-7`}>
+            <p className={`${subText} text-base sm:text-lg max-w-xl mx-auto md:mx-0 mb-7`}>
               Free to download. No real money at risk until you&apos;re ready. Open source, always.
             </p>
 
@@ -161,25 +167,25 @@ export default function FinalCta({
 
             {/* WhatsApp card — form replaced with button + QR */}
             {wa.showStatus ? (
-                <WhatsAppStatus wa={wa} t={t} />
+                <WhatsAppStatus wa={wa} t={{ ...t, sub: subText }} />
                 ) : (
                 <>
                     <div className="flex items-center gap-2 mb-1">
                     <MessageCircle size={18} className="text-emerald-500" />
                     <h3 className="font-semibold text-sm sm:text-base">Try trade alerts on WhatsApp, free for 7 days</h3>
                     </div>
-                    <p className={`${t.sub} text-xs sm:text-sm mb-3`}>
+                    <p className={`${subText} text-xs sm:text-sm mb-3`}>
                     Live breakout alerts straight to your chat. No card, no spam, stop anytime.
                     </p>
 
                     <WhatsAppButton wa={wa} className="w-full sm:w-auto rounded-lg px-5 py-3 text-sm" />
 
-                    <p className={`mt-3 text-xs ${t.sub}`}>
+                    <p className={`mt-3 text-xs ${subText}`}>
                     By sending the message you agree to receive WhatsApp messages from OptionXi.
                     Educational content only, not investment advice.
                     </p>
                     {wa.status === "error" && (
-                    <p className="text-red-500 text-xs mt-2" role="alert">{wa.error}</p>
+                    <p className={`${errorText} text-xs mt-2`} role="alert">{wa.error}</p>
                     )}
                 </>
                 )}
@@ -189,7 +195,7 @@ export default function FinalCta({
                 href="https://app.optionxi.com"
                 target="_blank"
                 rel="noreferrer"
-                className={`inline-flex items-center gap-2 text-sm font-semibold ${t.text} hover:text-emerald-500 transition-colors`}
+                className={`inline-flex items-center gap-2 text-sm font-semibold ${t.text} ${linkHover} transition-colors`}
               >
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                 Open Web Terminal
@@ -199,7 +205,7 @@ export default function FinalCta({
           </div>
         </div>
 
-        <div className={`hidden sm:flex relative flex-wrap items-center justify-center gap-8 mt-10 text-sm ${t.sub}`}>
+        <div className={`hidden sm:flex relative flex-wrap items-center justify-center gap-8 mt-10 text-sm ${subText}`}>
           <div className="flex items-center gap-2">
             <Shield size={15} className="text-emerald-500 shrink-0" /> Open source &amp; auditable
           </div>

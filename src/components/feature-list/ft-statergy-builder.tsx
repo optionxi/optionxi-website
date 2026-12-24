@@ -13,10 +13,14 @@ export default function StrategyBuilder() {
 
   return (
     <section className="bg-white py-12 dark:bg-slate-950 sm:py-16">
+      <style>{`
+        @keyframes legPulse { 50% { border-color: #10b981; } }
+        .leg-pulse { animation: legPulse 2s ease-in-out infinite; }
+      `}</style>
       <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 px-6 md:grid-cols-2 md:items-center md:gap-12">
         {/* Copy */}
         <div>
-          <p className="text-xs font-medium uppercase tracking-widest text-amber-600 dark:text-amber-400">
+          <p className="text-xs font-medium uppercase tracking-widest text-amber-700 dark:text-amber-400">
             Strategy builder
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[28px]">
@@ -31,10 +35,10 @@ export default function StrategyBuilder() {
         {/* Visual */}
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
           <div className="mb-2 flex items-center justify-between text-xs">
-            <span className="font-medium text-slate-500 dark:text-slate-400">
+            <span className="font-medium text-slate-600 dark:text-slate-300">
               Iron Condor · NIFTY
             </span>
-            <span className="font-medium text-emerald-600 dark:text-emerald-400">
+            <span className="font-medium text-emerald-700 dark:text-emerald-400">
               +₹4,200 max
             </span>
           </div>
@@ -89,7 +93,7 @@ export default function StrategyBuilder() {
               <span
                 key={leg.label}
                 style={{ animationDelay: leg.delay }}
-                className="animate-pulse rounded-full border border-slate-200 bg-white px-2 py-0.5 font-mono text-[9px] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400"
+                className="leg-pulse rounded-full border border-slate-200 bg-white px-2 py-0.5 font-mono text-[9px] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400"
               >
                 {leg.label}
               </span>

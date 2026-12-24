@@ -42,7 +42,7 @@ export default function OptionChainFeature() {
       <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 px-6 md:grid-cols-2 md:items-center md:gap-12">
         {/* Copy */}
         <div>
-          <p className="text-xs font-medium uppercase tracking-widest text-amber-600 dark:text-amber-400">
+          <p className="text-xs font-medium uppercase tracking-widest text-amber-700 dark:text-amber-400">
             Option chain
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[28px]">
@@ -57,10 +57,10 @@ export default function OptionChainFeature() {
         {/* Visual */}
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
           <div className="mb-3 flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
               NIFTY
             </span>
-            <span className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+            <span className="flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
               Live
             </span>
@@ -86,7 +86,7 @@ export default function OptionChainFeature() {
                     className={`w-12 shrink-0 text-center font-mono text-[10px] tabular-nums ${
                       isAtm
                         ? "font-semibold text-amber-700 dark:text-amber-400"
-                        : "text-slate-500 dark:text-slate-400"
+                        : "text-slate-600 dark:text-slate-300"
                     }`}
                   >
                     {row.strike}
