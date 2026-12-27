@@ -110,6 +110,8 @@ export default function Navbar() {
   const [mounted, setMounted] = useState(false)
 
   const navRef = useRef<HTMLElement>(null)
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const pointerType = useRef('')
 
   // Theme hydration and GitHub stars
   useEffect(() => {
@@ -179,6 +181,9 @@ export default function Navbar() {
     }
   }, [])
 
+  // Clear close timer on unmount
+  useEffect(() => () => clearTimeout(closeTimer.current), [])
+
   // Close menus when navigating
   useEffect(() => {
     setIsOpen(false)
@@ -189,8 +194,23 @@ export default function Navbar() {
     setTheme(theme === 'dark' ? 'light' : 'dark')
   }
 
-  const toggleDesktopMenu = (menu: MenuName) => {
-    setActiveMenu((current) => current === menu ? null : menu)
+  const openMenu = (menu: MenuName, e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return
+    pointerType.current = 'mouse'
+    clearTimeout(closeTimer.current)
+    setActiveMenu(menu)
+  }
+
+  const scheduleClose = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return
+    clearTimeout(closeTimer.current)
+    closeTimer.current = setTimeout(() => setActiveMenu(null), 150)
+  }
+
+  const handleMenuClick = (menu: MenuName, e: React.MouseEvent) => {
+    // Mouse click keeps it open; touch and keyboard toggle
+    const isMouse = e.detail > 0 && pointerType.current === 'mouse'
+    setActiveMenu((current) => (!isMouse && current === menu ? null : menu))
   }
 
   const toggleMobileSection = (menu: MenuName) => {
@@ -303,12 +323,18 @@ export default function Navbar() {
               const groupActive = items.some((item) => isActive(item.href))
 
               return (
-                <div key={group.id} className="relative">
+                <div
+                  key={group.id}
+                  className="relative"
+                  onPointerEnter={(e) => openMenu(group.id, e)}
+                  onPointerLeave={scheduleClose}
+                >
                   <button
                     type="button"
                     aria-expanded={isExpanded}
                     aria-haspopup="true"
-                    onClick={() => toggleDesktopMenu(group.id)}
+                    onPointerDown={(e) => (pointerType.current = e.pointerType)}
+                    onClick={(e) => handleMenuClick(group.id, e)}
                     className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
                       isExpanded || groupActive
                         ? 'text-foreground'
@@ -327,30 +353,32 @@ export default function Navbar() {
 
                   {/* Dropdown */}
                   {isExpanded && (
-                    <div
-                      className={`absolute left-0 top-full z-50 mt-2 rounded-2xl border border-border bg-background p-2 shadow-xl animate-in fade-in slide-in-from-top-2 duration-150 ${
-                        group.id === 'products'
-                          ? 'w-[340px] xl:w-[390px]'
-                          : 'w-[280px]'
-                      }`}
-                    >
-                      {group.id === 'products' && (
-                        <div className="px-3 pb-2 pt-2">
-                          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                            Our Products
-                          </p>
-                        </div>
-                      )}
+                    <div className="absolute left-0 top-full z-50 pt-2">
+                      <div
+                        className={`rounded-2xl border border-border bg-background p-2 shadow-xl animate-in fade-in slide-in-from-top-2 duration-150 ${
+                          group.id === 'products'
+                            ? 'w-[340px] xl:w-[390px]'
+                            : 'w-[280px]'
+                        }`}
+                      >
+                        {group.id === 'products' && (
+                          <div className="px-3 pb-2 pt-2">
+                            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                              Our Products
+                            </p>
+                          </div>
+                        )}
 
-                      {renderDropdownItems(group.id)}
+                        {renderDropdownItems(group.id)}
 
-                      {group.id === 'products' && (
-                        <div className="mt-2 border-t border-border p-2">
-                          <p className="px-1 text-xs text-muted-foreground">
-                            Explore the OptionXi ecosystem.
-                          </p>
-                        </div>
-                      )}
+                        {group.id === 'products' && (
+                          <div className="mt-2 border-t border-border p-2">
+                            <p className="px-1 text-xs text-muted-foreground">
+                              Explore the OptionXi ecosystem.
+                            </p>
+                          </div>
+                        )}
+                      </div>
                     </div>
                   )}
                 </div>
