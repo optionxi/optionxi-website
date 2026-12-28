@@ -2,6 +2,8 @@ import { PortableText } from "next-sanity";
 import imageUrlBuilder from "@sanity/image-url";
 import type { SanityImageSource } from "@sanity/image-url/lib/types/types";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { RichTable, LegacyTable } from "@/components/sanity/RichTable";
 import { ArrowLeft, Calendar, Clock, ChevronRight, Share2, Tag } from "lucide-react";
 import { client } from "@/components/sanity/client";
 import { PortableTextBlock } from "@portabletext/types";
@@ -154,6 +156,19 @@ const ShareButtons = ({ title, slug }: { title: string; slug: string }) => {
 
 // Clean, editorial, light-theme Portable Text components
 const components: PortableTextComponents = {
+  types: {
+    richTableBlock: RichTable,
+    table: LegacyTable,
+    image: ({ value }) =>
+      value?.asset ? (
+        <img
+          src={urlFor(value)?.width(1400).fit("max").url()}
+          alt={value.alt || ""}
+          className="my-8 w-full rounded-xl"
+          loading="lazy"
+        />
+      ) : null,
+  },
   list: {
     bullet: ({ children }) => (
       <ul className="space-y-2 my-6 list-none pl-0">{children}</ul>
@@ -235,6 +250,8 @@ export default async function PostPage({
     options
   );
 
+  if (!post) notFound();
+
   const postImageUrl = post.mainImage
     ? urlFor(post.mainImage)?.width(1400).height(787).url()
     : null;
@@ -254,8 +271,8 @@ export default async function PostPage({
           Back to posts
         </Link>
 
-        <div className="grid lg:grid-cols-[1fr,340px] gap-12">
-          <article className="max-w-2xl">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-12">
+          <article className="min-w-0 max-w-2xl">
             {/* Categories */}
             {post.categories && post.categories.length > 0 && (
               <div className="flex flex-wrap items-center gap-2 mb-5">

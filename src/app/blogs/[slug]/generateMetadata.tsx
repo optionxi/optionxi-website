@@ -8,14 +8,14 @@ interface PostMetadata {
   title: string;
   publishedAt: string;
   mainImage?: SanityImageSource;
-  description?: string;
+  excerpt?: string;
 }
 
 const METADATA_QUERY = `*[_type == "post" && slug.current == $slug][0]{
   title,
   publishedAt,
   mainImage,
-  description,
+  excerpt,
 }`;
 
 const { projectId, dataset } = client.config();
@@ -39,12 +39,14 @@ export async function generateMetadata({
     { next: { revalidate: 30 } }
   );
 
+  if (!post) return {};
+
   const imageUrl = post.mainImage
     ? urlFor(post.mainImage)?.width(1200).height(675).url()
     : null;
 
   const description =
-    post.description ||
+    post.excerpt ||
     `Read ${post.title} - Published on ${new Date(post.publishedAt).toLocaleDateString()}`;
 
   return {
