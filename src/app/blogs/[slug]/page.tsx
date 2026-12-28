@@ -168,6 +168,19 @@ const components: PortableTextComponents = {
           loading="lazy"
         />
       ) : null,
+    code: ({ value }) =>
+      value?.code ? (
+        <figure className="not-prose my-8 overflow-hidden rounded-xl bg-slate-900">
+          {value.filename && (
+            <figcaption className="border-b border-slate-700 px-4 py-2 font-mono text-xs text-slate-400">
+              {value.filename}
+            </figcaption>
+          )}
+          <pre className="overflow-x-auto p-4 text-sm leading-6 text-slate-100">
+            <code>{value.code}</code>
+          </pre>
+        </figure>
+      ) : null,
   },
   list: {
     bullet: ({ children }) => (
@@ -219,6 +232,11 @@ const components: PortableTextComponents = {
     ),
   },
   marks: {
+    code: ({ children }) => (
+      <code className="not-prose rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.9em] text-slate-800 break-words">
+        {children}
+      </code>
+    ),
     link: ({ children, value }) => {
       const rel = !value.href.startsWith("/") ? "noreferrer noopener" : undefined;
       return (
